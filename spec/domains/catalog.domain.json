@@ -17,6 +17,7 @@
   ],
   "specRefs": [
     "spec/feature/content-library.md",
+    "spec/feature/mechanics-analysis.md",
     "spec/ux/product.md",
     "spec/feature/result-tracking.md"
   ]

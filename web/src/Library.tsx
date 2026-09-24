@@ -29,6 +29,7 @@ export function Library() {
   return <details className="library" onToggle={event => setOpen(event.currentTarget.open)}>
     <summary>設計と体験のテンプレート</summary>
     <p>アドバイザリーは任意の設計指針。クォリティは確かめる基準。UXは目指す体験から機能と品質へ逆引きします。</p>
+    <p>メカニクス解析では、ルール・報酬・進行から上位設計の歪みを調べ、修正案と副作用、再評価条件を整理します。「メカニクス解析」で手順と記入例を検索できます。</p>
     <div className="tools"><label>テンプレートを検索<input value={search} onChange={e => setSearch(e.target.value)} placeholder="体験、設計の悩み、品質ID、Ludus機能ID…" /></label>
       <label>種類<select value={kind} onChange={e => setKind(e.target.value)}><option value="">すべて</option>{Object.entries(labels).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></label></div>
     {!data && !error && open && <p role="status">テンプレートを取得中…</p>}
