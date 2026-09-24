@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { criterionIdSchema } from './criterion-identity.js';
 
 const identity = z.string().trim().min(1).max(160);
 export const contextSchema = z.object({
@@ -20,7 +21,7 @@ const evidenceSchema = z.object({
 export const resultInputSchema = z.object({
   requestId: z.string().uuid(),
   context: contextSchema,
-  itemId: z.string().regex(/^[CDAPLGE]\d{2}$/),
+  itemId: criterionIdSchema,
   itemRevision: z.number().int().positive(),
   catalogVersion: z.string().min(1).max(100),
   verdict: verdictSchema,

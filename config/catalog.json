@@ -1,6 +1,6 @@
 {
   "id": "elegantia-quality",
-  "version": "2026-09-16.1",
+  "version": "2026-09-24.1",
   "title": "Elegantia 品質達成カタログ",
   "description": "各項目の実装内容・達成するUX・必須要件・追加要件を管理する。カタログの存在は試験実施や合格を意味しない。",
   "categories": [
@@ -17,7 +17,7 @@
     {
       "id": "A",
       "name": "アクションゲーム",
-      "count": 45
+      "count": 53
     },
     {
       "id": "P",
@@ -38,6 +38,46 @@
       "id": "E",
       "name": "Elegantia",
       "count": 15
+    },
+    {
+      "id": "R",
+      "name": "ローグライク・ローグライト",
+      "count": 10
+    },
+    {
+      "id": "N",
+      "name": "乱数",
+      "count": 10
+    },
+    {
+      "id": "B",
+      "name": "自動生成",
+      "count": 10
+    },
+    {
+      "id": "O",
+      "name": "読み込み処理",
+      "count": 10
+    },
+    {
+      "id": "V",
+      "name": "レース",
+      "count": 10
+    },
+    {
+      "id": "J",
+      "name": "RPG・ナラティブ",
+      "count": 10
+    },
+    {
+      "id": "S",
+      "name": "SLG・シミュレーション",
+      "count": 10
+    },
+    {
+      "id": "T",
+      "name": "リズム・クォンタイズ",
+      "count": 10
     }
   ]
 }

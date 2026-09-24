@@ -1,7 +1,8 @@
 import { z } from 'zod';
+import { criterionIdSchema } from './criterion-identity.js';
 export const humanReviewSchema = z.object({
   requestId: z.string().uuid(), project: z.string().trim().min(1).max(160),
-  itemId: z.string().regex(/^[CDAPLGE]\d{2}$/), verdict: z.enum(['OK', 'NG']),
+  itemId: criterionIdSchema, verdict: z.enum(['OK', 'NG']),
   comment: z.string().trim().min(1).max(12000),
 }).strict();
 export type HumanReviewInput = z.infer<typeof humanReviewSchema>;

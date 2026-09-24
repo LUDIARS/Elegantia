@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "elegantia-quality",
-  "version": "2026-09-16.1+32d3b646b701",
+  "version": "2026-09-24.1+000c1cb43155",
   "title": "Elegantia 品質達成カタログ",
   "description": "各項目の実装内容・達成するUX・必須要件・追加要件を管理する。カタログの存在は試験実施や合格を意味しない。",
   "categories": [
@@ -18,7 +18,7 @@
     {
       "id": "A",
       "name": "アクションゲーム",
-      "count": 45
+      "count": 53
     },
     {
       "id": "P",
@@ -39,6 +39,46 @@
       "id": "E",
       "name": "Elegantia",
       "count": 15
+    },
+    {
+      "id": "R",
+      "name": "ローグライク・ローグライト",
+      "count": 10
+    },
+    {
+      "id": "N",
+      "name": "乱数",
+      "count": 10
+    },
+    {
+      "id": "B",
+      "name": "自動生成",
+      "count": 10
+    },
+    {
+      "id": "O",
+      "name": "読み込み処理",
+      "count": 10
+    },
+    {
+      "id": "V",
+      "name": "レース",
+      "count": 10
+    },
+    {
+      "id": "J",
+      "name": "RPG・ナラティブ",
+      "count": 10
+    },
+    {
+      "id": "S",
+      "name": "SLG・シミュレーション",
+      "count": 10
+    },
+    {
+      "id": "T",
+      "name": "リズム・クォンタイズ",
+      "count": 10
     }
   ],
   "items": [
@@ -1086,6 +1126,94 @@
       "requiredCriteria": "核の場面でH評価4。成功を操作不能な長い演出だけで代用しない",
       "additionalCriteria": "熟練者の工夫が映像に残り、何度も再現したくなる",
       "documentPath": "quality/items/A-アクションゲーム/A45-核となる一瞬.md"
+    },
+    {
+      "id": "A46",
+      "categoryId": "A",
+      "revision": 1,
+      "title": "ヒットストップの対象と時間",
+      "implementation": "攻撃者、被攻撃者、背景、カメラ、音、エフェクトの停止対象と、実時間での停止長を攻撃別に定める。",
+      "experience": "接触の瞬間が際立ち、強弱の違いを感じられる。",
+      "requiredCriteria": "弱・強・連続・多体命中で開始終了時刻と停止対象を比較する。低fpsやスロー中も宣言した停止長となり、空振りで停止しない。",
+      "additionalCriteria": "武器、材質、重量で停止の質を変え、テンポを損なわない。",
+      "documentPath": "quality/items/A-アクションゲーム/A46-ヒットストップの対象と時間.md"
+    },
+    {
+      "id": "A47",
+      "categoryId": "A",
+      "revision": 1,
+      "title": "ヒットストップ中のブレと収束",
+      "implementation": "停止中の表示用の揺れを判定位置から分け、打撃方向、振幅、周波数、減衰と最終位置を設計する。",
+      "experience": "止まった一瞬の中でも力の方向と衝撃を感じ取れる。",
+      "requiredCriteria": "左右・上下・斜め命中を通常速度とコマ送りで比較し、表示位置と判定位置を記録する。揺れによる再命中、終了時の位置飛び、停止後の残留0件。",
+      "additionalCriteria": "細かな震えが打撃の強さに対応し、揺れ軽減でも手応えを保つ。",
+      "documentPath": "quality/items/A-アクションゲーム/A47-ヒットストップ中のブレと収束.md"
+    },
+    {
+      "id": "A48",
+      "categoryId": "A",
+      "revision": 1,
+      "title": "ヒットストップ解除と先行入力",
+      "implementation": "停止中の入力受付、先行入力の寿命、キャンセル窓と再開時の移動量を明示する。",
+      "experience": "衝撃を味わいながら次の行動へ滑らかにつなげられる。",
+      "requiredCriteria": "停止前・中・解除境界で回避と次攻撃を入力し、時刻と消費回数を記録する。意図しない入力失効、二重発火、滞留時間分の瞬間移動0件。",
+      "additionalCriteria": "連続命中でも受付の一貫性と攻撃ごとの間を保てる。",
+      "documentPath": "quality/items/A-アクションゲーム/A48-ヒットストップ解除と先行入力.md"
+    },
+    {
+      "id": "A49",
+      "categoryId": "A",
+      "revision": 1,
+      "title": "レーン移動時の向きと予備動作",
+      "implementation": "横移動の入力に対して視線、頭、胴、足の向きと戻りを設計し、前進・横歩き・照準固定を区別する。",
+      "experience": "キャラクター自身が行き先を選んで動いていると感じられる。",
+      "requiredCriteria": "左右切替・連続切替・移動中取消を撮影し、入力、移動速度、向き、足運びを照合する。無意図の逆向き、瞬間反転、到着後の向き残り0件。",
+      "additionalCriteria": "行き先への視線や体の傾きが短い移動にも意思を添える。",
+      "documentPath": "quality/items/A-アクションゲーム/A49-レーン移動時の向きと予備動作.md"
+    },
+    {
+      "id": "A50",
+      "categoryId": "A",
+      "revision": 1,
+      "title": "レーン移動の軌道と到着",
+      "implementation": "レーン間の加速、減速、軌道、障害物判定、到着時の沈みと復元を揃える。",
+      "experience": "横移動が軽快で、狙った位置へ気持ちよく収まる。",
+      "requiredCriteria": "最短連打・逆入力・端レーン・障害物際で位置曲線と接触時刻を保存する。移動中の判定飛越し、意図しない往復振動、到着位置ずれ0件。",
+      "additionalCriteria": "速度の違いに合った身のこなしでも操作時間は予測できる。",
+      "documentPath": "quality/items/A-アクションゲーム/A50-レーン移動の軌道と到着.md"
+    },
+    {
+      "id": "A51",
+      "categoryId": "A",
+      "revision": 1,
+      "title": "移動方向と照準方向の分離",
+      "implementation": "移動、注視、攻撃の方向を分け、腰・上体・視線の追従範囲と優先度を定める。",
+      "experience": "横へ避けながら敵を見続け、意図した方向へ攻撃できる。",
+      "requiredCriteria": "横歩き・後退・ロック切替・急反転で入力と姿勢を比較する。胴の無理なねじれ、意図しない照準反転、表示と発射方向の不一致0件。",
+      "additionalCriteria": "細かな頭や肩の先行で次の行動が読み取れる。",
+      "documentPath": "quality/items/A-アクションゲーム/A51-移動方向と照準方向の分離.md"
+    },
+    {
+      "id": "A52",
+      "categoryId": "A",
+      "revision": 1,
+      "title": "切返しと足の踏み替え",
+      "implementation": "停止、旋回、再加速に足の接地点、重心、骨盤の向きと補間を対応させる。",
+      "experience": "小さな方向転換でも身体の重さと接地を感じられる。",
+      "requiredCriteria": "微小入力・180度反転・傾斜・移動中停止を近景と通常画角で確認する。足の固定と移動の矛盾、膝の跳ね、意図しない滑りを映像に記録する。",
+      "additionalCriteria": "入力の速さを保ちながら左右の踏み替えに個性がある。",
+      "documentPath": "quality/items/A-アクションゲーム/A52-切返しと足の踏み替え.md"
+    },
+    {
+      "id": "A53",
+      "categoryId": "A",
+      "revision": 1,
+      "title": "衝撃演出の重なりと抑制",
+      "implementation": "多段命中時の揺れ、ズーム、フラッシュ、音、振動に重なり規則と上限を設ける。",
+      "experience": "強い連続攻撃でも自分と敵の状態を見失わない。",
+      "requiredCriteria": "最大密度の攻撃、画面端、揺れ軽減設定で演出量と視認性を比較する。無制限の加算、終了後の残留、重要予兆の遮蔽0件。",
+      "additionalCriteria": "最大の一撃を際立たせるために小さな衝撃を抑えられる。",
+      "documentPath": "quality/items/A-アクションゲーム/A53-衝撃演出の重なりと抑制.md"
     },
     {
       "id": "P01",
@@ -2461,6 +2589,886 @@
       "requiredCriteria": "未達・未確認がある版を合格にしない。追加要件で必須未達を相殺しない",
       "additionalCriteria": "全指摘と比較証拠から短い品質説明を生成",
       "documentPath": "quality/items/E-Elegantia/E15-合格の厳密さ.md"
+    },
+    {
+      "id": "R01",
+      "categoryId": "R",
+      "revision": 1,
+      "title": "ベルリン解釈と作品の狙い",
+      "implementation": "ランダム環境、恒久的な死、ターン、グリッド、非モード性、複雑性、資源管理、戦闘、探索を採否表にする。低重要度の単一キャラ、敵味方の対称性、戦術、ASCII、ダンジョン、数値表示も参考にする。",
+      "experience": "呼称に縛られず、作品が約束する遊びを理解できる。",
+      "requiredCriteria": "ベルリン解釈（出典は共通評価条件）は特徴整理の参考で、全因子の実装や品質点への換算を要求しない。採否と理由、実際の一周の映像を照合し、説明との食い違いを記録する。",
+      "additionalCriteria": "独自に外した特徴がどんな楽しさを生むか、比較プレイで説明できる。",
+      "documentPath": "quality/items/R-ローグライク・ローグライト/R01-ベルリン解釈と作品の狙い.md"
+    },
+    {
+      "id": "R02",
+      "categoryId": "R",
+      "revision": 1,
+      "title": "ランの開始条件と区切り",
+      "implementation": "開始装備、難易度、生成条件、終了条件、所要時間の目安を一周の単位として定義する。",
+      "experience": "一周を始める判断ができ、途中で目的を見失わない。",
+      "requiredCriteria": "初回・再挑戦・解放後の開始から終了を観察し、開始条件と到達目標が表示と一致する。初操作までの時間と実際の一周の長さを残す。",
+      "additionalCriteria": "短時間でも一周の発見と決着があり、長い挑戦も中断しやすい。",
+      "documentPath": "quality/items/R-ローグライク・ローグライト/R02-ランの開始条件と区切り.md"
+    },
+    {
+      "id": "R03",
+      "categoryId": "R",
+      "revision": 1,
+      "title": "死と持ち越しの境界",
+      "implementation": "ラン内資産、恒久解放、中断保存を分け、死亡時に失うものと残るものを示す。",
+      "experience": "失敗の重さに納得し、次の挑戦を自分で選べる。",
+      "requiredCriteria": "死亡・クリア・中断再開ごとに所持品と解放状態を前後比較する。宣言していない消失や持ち越し0件。ローグライトの恒久成長を不適合扱いしない。",
+      "additionalCriteria": "失った物量より学んだ攻略が次の一周に効く。",
+      "documentPath": "quality/items/R-ローグライク・ローグライト/R03-死と持ち越しの境界.md"
+    },
+    {
+      "id": "R04",
+      "categoryId": "R",
+      "revision": 1,
+      "title": "ターンと行動コストの理解",
+      "implementation": "ターン制を採用する場合、移動・待機・道具・確認操作の時間消費を区別する。",
+      "experience": "考える時間を確保し、敵が動く理由を予測できる。",
+      "requiredCriteria": "連打・長押し・無効操作・メニュー確認で進んだターンをログと映像で照合し、二重消費や意図しない進行0件。非採用なら理由を記す。",
+      "additionalCriteria": "敵速度や継続効果が絡んでも次の危険を読める。",
+      "documentPath": "quality/items/R-ローグライク・ローグライト/R04-ターンと行動コストの理解.md"
+    },
+    {
+      "id": "R05",
+      "categoryId": "R",
+      "revision": 1,
+      "title": "グリッドと共通ルール",
+      "implementation": "グリッド制や同一モードを採用する場合、斜め移動、射線、占有、地形と道具の相互作用を揃える。",
+      "experience": "探索で覚えたルールを戦闘にも応用できる。",
+      "requiredCriteria": "角・扉・狭路・複数占有の境界ケースを固定し、到達・射線表示と処理が一致する。モードによる例外は事前に分かる説明と映像を残す。",
+      "additionalCriteria": "地形と道具の組合せが複数の解法を生む。",
+      "documentPath": "quality/items/R-ローグライク・ローグライト/R05-グリッドと共通ルール.md"
+    },
+    {
+      "id": "R06",
+      "categoryId": "R",
+      "revision": 1,
+      "title": "未識別と発見の蓄積",
+      "implementation": "未知の道具や敵を試す危険、得られる情報、ランごとに変わる知識を設計する。",
+      "experience": "怖さと好奇心が両立し、実験が学びになる。",
+      "requiredCriteria": "識別前後・新規ラン・図鑑閲覧を比較し、知っている情報と未確定情報を取り違えない。初見評価者の推測と発見の経路を記録する。",
+      "additionalCriteria": "知識が増えるほど新しい使い道を自分で見つけられる。",
+      "documentPath": "quality/items/R-ローグライク・ローグライト/R06-未識別と発見の蓄積.md"
+    },
+    {
+      "id": "R07",
+      "categoryId": "R",
+      "revision": 1,
+      "title": "限られた資源と撤退判断",
+      "implementation": "回復・食料・弾薬・消耗品に使いどころを作り、温存と危険を比較できる手掛かりを用意する。",
+      "experience": "使うか残すか、進むか戻るかを悩む楽しさがある。",
+      "requiredCriteria": "資源過多・枯渇・撤退場面を含む固定シード群で選択と結果を記録する。補給不能の原因を説明でき、必須資源不足による意図しない進行不能0件。",
+      "additionalCriteria": "異なる節約・消費方針でも攻略の筋が残る。",
+      "documentPath": "quality/items/R-ローグライク・ローグライト/R07-限られた資源と撤退判断.md"
+    },
+    {
+      "id": "R08",
+      "categoryId": "R",
+      "revision": 1,
+      "title": "ラン内ビルドの分岐",
+      "implementation": "報酬の候補、組合せ、代替経路、積み替えを設計し、選択前に効果と制約を示す。",
+      "experience": "毎回違う強みを育て、その場の工夫で戦える。",
+      "requiredCriteria": "序盤・中盤・終盤の選択記録を比較し、誤説明と効果不発0件。偏った候補や成立しない組合せの頻度を乱数N・自動生成Bと併せて残す。",
+      "additionalCriteria": "予定外の報酬から新しい攻略を発見できる。",
+      "documentPath": "quality/items/R-ローグライク・ローグライト/R08-ラン内ビルドの分岐.md"
+    },
+    {
+      "id": "R09",
+      "categoryId": "R",
+      "revision": 1,
+      "title": "恒久成長と初期攻略の両立",
+      "implementation": "恒久強化、横方向の解放、難易度選択の影響を分けて提示する。",
+      "experience": "積み重ねの喜びがあり、作業的な周回だけを強いられない。",
+      "requiredCriteria": "未解放と解放後で同条件の攻略を比較し、必須周回数・選択肢・難度差を記録する。初期状態で不可能な目標を可能と表示しない。",
+      "additionalCriteria": "数値強化より遊び方の増加が再挑戦の動機になる。",
+      "documentPath": "quality/items/R-ローグライク・ローグライト/R09-恒久成長と初期攻略の両立.md"
+    },
+    {
+      "id": "R10",
+      "categoryId": "R",
+      "revision": 1,
+      "title": "敗因の振り返りと再挑戦",
+      "implementation": "終了時に危険の予告、致死要因、直前の判断、持ち帰る成果を短く振り返れるようにする。",
+      "experience": "失敗を納得して、次に試す作戦を思い付く。",
+      "requiredCriteria": "連続死亡・複合ダメージ・即時再挑戦を観察し、敗因表示とイベント列が一致する。再操作までの時間と初見者が説明した敗因を記録する。",
+      "additionalCriteria": "長い説明を挟まず、前回と異なる作戦で再開できる。",
+      "documentPath": "quality/items/R-ローグライク・ローグライト/R10-敗因の振り返りと再挑戦.md"
+    },
+    {
+      "id": "N01",
+      "categoryId": "N",
+      "revision": 1,
+      "title": "乱数の用途と分布",
+      "implementation": "抽選対象、確率分布、重み、除外条件を乱数の一カテゴリに集約し、見た目だけの乱数とゲーム結果を区別する。",
+      "experience": "運の影響と自分で制御できる部分が分かる。",
+      "requiredCriteria": "抽選表の版、期待分布、標本数、許容差を評価前に固定し、全抽選ログと実測分布を比較する。一致する平均だけで極端な裾を隠さない。",
+      "additionalCriteria": "目的に適した偶然が体験の変化につながる。",
+      "documentPath": "quality/items/N-乱数/N01-乱数の用途と分布.md"
+    },
+    {
+      "id": "N02",
+      "categoryId": "N",
+      "revision": 1,
+      "title": "シードと生成器の記録",
+      "implementation": "シードだけでなく生成器の種類・版・状態・コンテンツ版を記録する。",
+      "experience": "同じ出来事を再現して攻略や不具合を共有できる。",
+      "requiredCriteria": "同一入力・同一版・同一状態で出力列を比較する。異なる環境の保証範囲を明示し、シードだけで完全再現できると断定しない。",
+      "additionalCriteria": "問題の場面を少ない情報で安全に引き継げる。",
+      "documentPath": "quality/items/N-乱数/N02-シードと生成器の記録.md"
+    },
+    {
+      "id": "N03",
+      "categoryId": "N",
+      "revision": 1,
+      "title": "用途別ストリームの分離",
+      "implementation": "演出、報酬、地形、AIの乱数系列を分け、無関係な呼出しが結果を変えないようにする。",
+      "experience": "画質や演出設定の変更で勝敗や報酬が変わらない。",
+      "requiredCriteria": "演出の有無・フレームレート・ログ量を変え、同条件のゲーム結果を比較する。共有系列を使う箇所は消費順序を明記する。",
+      "additionalCriteria": "新しい演出を追加しても既存リプレイを保てる。",
+      "documentPath": "quality/items/N-乱数/N03-用途別ストリームの分離.md"
+    },
+    {
+      "id": "N04",
+      "categoryId": "N",
+      "revision": 1,
+      "title": "重み付き抽選と境界値",
+      "implementation": "重み合計、ゼロ重み、候補なし、端点の扱いを定義し、範囲外や剰余による偏りを避ける。",
+      "experience": "説明された候補から意図どおりに選ばれる。",
+      "requiredCriteria": "ゼロ・最大重み・単一候補・空集合を含む抽選表を検証し、除外対象の当選と範囲外0件。頻度は事前の許容差と比較する。",
+      "additionalCriteria": "編集時に不正な抽選表を理由付きで発見できる。",
+      "documentPath": "quality/items/N-乱数/N04-重み付き抽選と境界値.md"
+    },
+    {
+      "id": "N05",
+      "categoryId": "N",
+      "revision": 1,
+      "title": "連続不運と救済",
+      "implementation": "独立抽選、袋方式、天井、連敗補正を区別し、採用した補正条件を説明する。",
+      "experience": "運が悪い時も次の行動に納得できる。",
+      "requiredCriteria": "連敗・連勝・天井直前・リセット後の履歴と条件付き確率を確認する。短い連敗だけで偏りと断定せず、連続長の分布を記録する。",
+      "additionalCriteria": "公平感を保ちながら予想外の喜びも残る。",
+      "documentPath": "quality/items/N-乱数/N05-連続不運と救済.md"
+    },
+    {
+      "id": "N06",
+      "categoryId": "N",
+      "revision": 1,
+      "title": "重複と希少性の制御",
+      "implementation": "復元・非復元抽選、重複保護、所持済み除外、候補枯渇後の規則を定義する。",
+      "experience": "集める期待を保ち、重複の扱いを理解できる。",
+      "requiredCriteria": "未所持・残り1個・全所持・候補切替を確認し、禁止重複と無限再抽選0件。候補変化後の実効確率を残す。",
+      "additionalCriteria": "希少さを保ちつつ、集め切れない徒労を抑える。",
+      "documentPath": "quality/items/N-乱数/N06-重複と希少性の制御.md"
+    },
+    {
+      "id": "N07",
+      "categoryId": "N",
+      "revision": 1,
+      "title": "抽選結果の確定と再試行",
+      "implementation": "抽選結果を確定する時点と保存の単位を決め、中断や再送で勝手に引き直さない。",
+      "experience": "受け取った結果が読み直しで変わらない。",
+      "requiredCriteria": "確定前後の切断・保存再開・操作再送を確認し、同一イベントの結果と受領回数が一致する。意図した再抽選は別イベントとして記録する。",
+      "additionalCriteria": "障害復帰でも運の機会を失わず説明できる。",
+      "documentPath": "quality/items/N-乱数/N07-抽選結果の確定と再試行.md"
+    },
+    {
+      "id": "N08",
+      "categoryId": "N",
+      "revision": 1,
+      "title": "入力乱数と結果乱数",
+      "implementation": "判断前に状況を抽選するか、判断後に成否を抽選するかを分け、介入手段を設計する。",
+      "experience": "運に対して準備や適応で働きかけられる。",
+      "requiredCriteria": "同じ選択に対する結果幅と、事前に見せる情報を記録する。命中率・結果候補・補正の表示と実装に矛盾0件。",
+      "additionalCriteria": "偶然が意思決定を増やし、選択を無意味にしない。",
+      "documentPath": "quality/items/N-乱数/N08-入力乱数と結果乱数.md"
+    },
+    {
+      "id": "N09",
+      "categoryId": "N",
+      "revision": 1,
+      "title": "対戦・共有シードの公平性",
+      "implementation": "結果の決定主体、共有シードの公開時点、参加者の条件と抽選順を揃える。",
+      "experience": "対戦や日替わり挑戦を公平な条件で比較できる。",
+      "requiredCriteria": "参加順・再接続・クライアント設定を変え、同条件の結果を比較する。秘匿すべき未来の抽選情報が公開画面や配信ログに出ないことを確認する。",
+      "additionalCriteria": "結果公開後に公平性を振り返れる証跡がある。",
+      "documentPath": "quality/items/N-乱数/N09-対戦・共有シードの公平性.md"
+    },
+    {
+      "id": "N10",
+      "categoryId": "N",
+      "revision": 1,
+      "title": "統計とプレイ感の併用",
+      "implementation": "分布、外れ値、系列相関と、驚き・理不尽さの観察を分けて評価する。",
+      "experience": "数値上の公平さと遊んだ納得感が両立する。",
+      "requiredCriteria": "事前登録した複数シード群と端のケースを使い、採用・不採用の全結果を保存する。統計合格だけで体験合格にせず、必要標本数と観察範囲を明記する。",
+      "additionalCriteria": "問題の偏りを再現例と集計の両方から説明できる。",
+      "documentPath": "quality/items/N-乱数/N10-統計とプレイ感の併用.md"
+    },
+    {
+      "id": "B01",
+      "categoryId": "B",
+      "revision": 1,
+      "title": "生成の目的と制約",
+      "implementation": "自動生成で変える部分と手作業で保証する部分を分け、体験の狙いと禁止条件を宣言する。",
+      "experience": "変化があるだけでなく、毎回遊ぶ理由がある。",
+      "requiredCriteria": "生成器・素材・パラメータの版と代表出力を保存し、目的別の制約を照合する。生成されたという事実だけで多様性や面白さを達成扱いしない。",
+      "additionalCriteria": "作品らしさを保ったまま、予想外の発見がある。",
+      "documentPath": "quality/items/B-自動生成/B01-生成の目的と制約.md"
+    },
+    {
+      "id": "B02",
+      "categoryId": "B",
+      "revision": 1,
+      "title": "到達可能性と必須経路",
+      "implementation": "入口、出口、鍵、目的物と移動能力の依存関係を検査する。",
+      "experience": "探索した先で理不尽な行き止まりに閉じ込められない。",
+      "requiredCriteria": "固定シード群と境界サイズで、取得前の鍵が必要な経路・孤立した必須地点・帰還不能を検査する。地形図と実移動の記録を残す。",
+      "additionalCriteria": "複数の到達経路から好みの危険と報酬を選べる。",
+      "documentPath": "quality/items/B-自動生成/B02-到達可能性と必須経路.md"
+    },
+    {
+      "id": "B03",
+      "categoryId": "B",
+      "revision": 1,
+      "title": "生成物の配置と空間余白",
+      "implementation": "敵、道具、建物、装飾の占有・接地・干渉・視界を制約として扱う。",
+      "experience": "生成された場所でも移動と読み取りが快適である。",
+      "requiredCriteria": "狭路・傾斜・端・密集場面で衝突と可視性を確認する。必須物の埋没・空中配置・通路閉塞0件を映像と配置座標で示す。",
+      "additionalCriteria": "偶然の配置にも構図と生活感がある。",
+      "documentPath": "quality/items/B-自動生成/B03-生成物の配置と空間余白.md"
+    },
+    {
+      "id": "B04",
+      "categoryId": "B",
+      "revision": 1,
+      "title": "難度曲線と配置予算",
+      "implementation": "敵の組合せ、地形、資源、休息を同時に見て、難度の山と谷を作る。",
+      "experience": "緊張と回復が交互に来て、挑戦を続けられる。",
+      "requiredCriteria": "序盤から終盤の固定シード群で危険量・補給・突破率を記録する。個別に合法な要素の組合せが予告なしの詰みを作らない。",
+      "additionalCriteria": "同じ難度でも異なる攻略を求める展開になる。",
+      "documentPath": "quality/items/B-自動生成/B04-難度曲線と配置予算.md"
+    },
+    {
+      "id": "B05",
+      "categoryId": "B",
+      "revision": 1,
+      "title": "多様性と反復の抑制",
+      "implementation": "見た目、接続構造、選択、攻略手順ごとに重複を観察し、装飾の差だけを多様性と数えない。",
+      "experience": "繰り返しても新しい判断が生まれる。",
+      "requiredCriteria": "シードを事前に固定し、構造の類似度とプレイ経路を比較する。似た出力や退屈な連続を除外せず、頻度と具体例を記録する。",
+      "additionalCriteria": "覚えた知識を応用しながら、新しい組合せに出会える。",
+      "documentPath": "quality/items/B-自動生成/B05-多様性と反復の抑制.md"
+    },
+    {
+      "id": "B06",
+      "categoryId": "B",
+      "revision": 1,
+      "title": "局所と全体の整合",
+      "implementation": "部屋やタイルの継ぎ目、標高、道路、水系、世界設定の連続性を確認する。",
+      "experience": "場所を移っても一つの世界として感じられる。",
+      "requiredCriteria": "境界の往復・遠景と近景・大域地図と現地を照合し、接続不一致と必須経路の切断0件。見える継ぎ目は通常画角の映像で評価する。",
+      "additionalCriteria": "局所の面白さが全体の地理や物語に結び付く。",
+      "documentPath": "quality/items/B-自動生成/B06-局所と全体の整合.md"
+    },
+    {
+      "id": "B07",
+      "categoryId": "B",
+      "revision": 1,
+      "title": "生成失敗と再試行上限",
+      "implementation": "生成の失敗を明示し、再試行回数・時間上限と、採用可能な回復策を定める。",
+      "experience": "始まらない理由が分かり、安全にやり直せる。",
+      "requiredCriteria": "不可能な制約・素材欠落・時間超過で無限ループと無言の不正出力0件。再試行回数、失敗理由、採用した回復策を記録する。",
+      "additionalCriteria": "失敗を早く検出し、既存の進行や保存を守って回復できる。",
+      "documentPath": "quality/items/B-自動生成/B07-生成失敗と再試行上限.md"
+    },
+    {
+      "id": "B08",
+      "categoryId": "B",
+      "revision": 1,
+      "title": "生成時間と段階的公開",
+      "implementation": "生成、検証、配置、初回利用を分け、利用可能な部分から公開する条件を決める。",
+      "experience": "待ちの理由を理解し、準備済みの範囲から遊べる。",
+      "requiredCriteria": "最小・最大規模と冷起動で各工程の時間・ピークメモリを残す。未検証領域への侵入や、表示完了後の必須物不足0件。",
+      "additionalCriteria": "読み込みOと連携し、裏側の生成が操作を止めない。",
+      "documentPath": "quality/items/B-自動生成/B08-生成時間と段階的公開.md"
+    },
+    {
+      "id": "B09",
+      "categoryId": "B",
+      "revision": 1,
+      "title": "編集・保存・再生成の共存",
+      "implementation": "生成結果の識別子を安定させ、人の編集差分と生成器の更新を別管理する。",
+      "experience": "気に入った場所や作ったものが更新で失われない。",
+      "requiredCriteria": "生成→編集→保存→再開→再生成を照合し、保護すると宣言した変更の消失0件。互換性のない版は理由を示し、黙って再生成しない。",
+      "additionalCriteria": "同じ土台から別案を比較し、元の案へ戻せる。",
+      "documentPath": "quality/items/B-自動生成/B09-編集・保存・再生成の共存.md"
+    },
+    {
+      "id": "B10",
+      "categoryId": "B",
+      "revision": 1,
+      "title": "生成品質の再現と裾の評価",
+      "implementation": "代表シード、失敗シード、極端なサイズや密度を別枠で保持する。",
+      "experience": "平均的な一回だけでなく、珍しい展開も安心して遊べる。",
+      "requiredCriteria": "全試行数・採用率・失敗理由・最悪時間と出力を保存する。良いシードだけで合格にせず、保証範囲と未観察の条件を明記する。",
+      "additionalCriteria": "発見した問題を小さな再現例へ絞り、再発を追える。",
+      "documentPath": "quality/items/B-自動生成/B10-生成品質の再現と裾の評価.md"
+    },
+    {
+      "id": "O01",
+      "categoryId": "O",
+      "revision": 1,
+      "title": "読み込みの分割と優先順位",
+      "implementation": "起動必須、次に必要、任意閲覧の資産を分け、プリロードとレイジーロードの適用理由を決める。",
+      "experience": "起動を待ち過ぎず、必要な物は必要な時に使える。",
+      "requiredCriteria": "冷起動と再訪で初操作時間・転送量・ピークメモリ・初回利用の停止を別計測する。時間を起動後へ移しただけで改善と判定しない。",
+      "additionalCriteria": "利用頻度と端末制約に合った小さな初期読み込みになる。",
+      "documentPath": "quality/items/O-読み込み処理/O01-読み込みの分割と優先順位.md"
+    },
+    {
+      "id": "O02",
+      "categoryId": "O",
+      "revision": 1,
+      "title": "プリロードの予測と締切",
+      "implementation": "次の場面に必要な資産を締切前に先読みし、予測の外れと取り止めを扱う。",
+      "experience": "画面遷移や初めての攻撃でも止まらない。",
+      "requiredCriteria": "最速移動・分岐の逆選択・低速ストレージで開始時刻と利用時刻を記録する。必須資産の締切を満たし、予測外でも無言の操作停止を作らない。",
+      "additionalCriteria": "無駄な先読みを抑えながら急な寄り道にも対応する。",
+      "documentPath": "quality/items/O-読み込み処理/O02-プリロードの予測と締切.md"
+    },
+    {
+      "id": "O03",
+      "categoryId": "O",
+      "revision": 1,
+      "title": "レイジーロードの初回体験",
+      "implementation": "必要時まで取得を遅らせ、初回要求時の受付、代替表示、失敗時の行動を用意する。",
+      "experience": "普段使わない機能のために待たず、必要時も迷わない。",
+      "requiredCriteria": "未キャッシュ・連打・戻る操作で初回表示までの時間と状態を記録する。未取得を空データとして確定せず、操作対象が準備できた時点を示す。",
+      "additionalCriteria": "段階的表示でも位置や操作の意味が飛ばない。",
+      "documentPath": "quality/items/O-読み込み処理/O03-レイジーロードの初回体験.md"
+    },
+    {
+      "id": "O04",
+      "categoryId": "O",
+      "revision": 1,
+      "title": "非同期処理とメインスレッド予算",
+      "implementation": "取得だけでなく展開、デコード、GPU転送、インスタンス生成の負荷を分割する。",
+      "experience": "バックグラウンド読み込み中も手触りが安定する。",
+      "requiredCriteria": "最大資産の初回利用で工程別の時間とフレーム時間を記録する。非同期API使用だけで達成とせず、操作中の停止が合意した予算内に収まる。",
+      "additionalCriteria": "重い準備が続いても音・入力・表示のリズムを保てる。",
+      "documentPath": "quality/items/O-読み込み処理/O04-非同期処理とメインスレッド予算.md"
+    },
+    {
+      "id": "O05",
+      "categoryId": "O",
+      "revision": 1,
+      "title": "要求の重複と優先度逆転",
+      "implementation": "同じ資産の同時要求を共有し、今必要な要求を先読みより優先する。",
+      "experience": "連続操作でも同じ読み込みを何度も待たされない。",
+      "requiredCriteria": "同時表示・高速切替・先読み中の必須要求を比較し、不要な重複取得と必須要求の飢餓0件。要求の順序と待ち時間を残す。",
+      "additionalCriteria": "帯域とCPUを使い切らず、利用者の選択に追従する。",
+      "documentPath": "quality/items/O-読み込み処理/O05-要求の重複と優先度逆転.md"
+    },
+    {
+      "id": "O06",
+      "categoryId": "O",
+      "revision": 1,
+      "title": "キャンセルと古い完了の隔離",
+      "implementation": "画面や要求の世代を識別し、取消後の完了を新しい画面に適用しない。",
+      "experience": "戻る・切り替える操作が確実に届く。",
+      "requiredCriteria": "A→B→Aの高速切替、取消直後の完了、終了中の応答を再現し、誤画面更新と解放済み対象への反映0件。要求ID付きの時系列を残す。",
+      "additionalCriteria": "取消できない処理でも結果と資源を安全に処理できる。",
+      "documentPath": "quality/items/O-読み込み処理/O06-キャンセルと古い完了の隔離.md"
+    },
+    {
+      "id": "O07",
+      "categoryId": "O",
+      "revision": 1,
+      "title": "読み込み寿命と解放",
+      "implementation": "資産と依存物の所有者、参照、キャッシュ上限、解放の時点を決める。",
+      "experience": "長く遊んでも重くならず、戻った場面も正しく表示される。",
+      "requiredCriteria": "連続入退場と共有資産の利用中解放を観察し、利用中の消失0件。メモリが合意した上限内で落ち着くことを資産数とともに記録する。",
+      "additionalCriteria": "再訪の速さとメモリ節約を両立する。",
+      "documentPath": "quality/items/O-読み込み処理/O07-読み込み寿命と解放.md"
+    },
+    {
+      "id": "O08",
+      "categoryId": "O",
+      "revision": 1,
+      "title": "進捗と利用可能の一致",
+      "implementation": "通信完了、展開完了、配置完了、操作可能を分けて表示する。",
+      "experience": "完了表示を信じて次の操作へ進める。",
+      "requiredCriteria": "低速・キャッシュ命中・処理停滞を含め、進捗表示と工程ログを照合する。必須準備前の完了表示、架空の残り時間、無言の長時間停止0件。",
+      "additionalCriteria": "価値のある途中結果を示し、待ち時間も納得できる。",
+      "documentPath": "quality/items/O-読み込み処理/O08-進捗と利用可能の一致.md"
+    },
+    {
+      "id": "O09",
+      "categoryId": "O",
+      "revision": 1,
+      "title": "欠損・破損・通信断からの復帰",
+      "implementation": "取得失敗と未取得を区別し、検証、再取得、再開、利用中データの保護を設計する。",
+      "experience": "読み込みに失敗しても状況と次の行動が分かる。",
+      "requiredCriteria": "破損・欠落・通信断・容量不足を含む条件で原因と復帰手順を記録する。不正資産の利用、保存破壊、際限のない再試行0件。",
+      "additionalCriteria": "再取得が必要な部分だけを回復して待ちを短くする。",
+      "documentPath": "quality/items/O-読み込み処理/O09-欠損・破損・通信断からの復帰.md"
+    },
+    {
+      "id": "O10",
+      "categoryId": "O",
+      "revision": 1,
+      "title": "キャッシュと資産版の整合",
+      "implementation": "マニフェスト、依存資産、保存データの対応版を揃え、更新途中の混在を防ぐ。",
+      "experience": "更新や再訪でも見た目とルールが食い違わない。",
+      "requiredCriteria": "旧キャッシュ・部分更新・オフライン再開で版の対応を照合する。新旧必須資産の不正混在0件。更新不能時は利用可能範囲を明示する。",
+      "additionalCriteria": "安全に更新を完了し、不要な再取得も抑えられる。",
+      "documentPath": "quality/items/O-読み込み処理/O10-キャッシュと資産版の整合.md"
+    },
+    {
+      "id": "V01",
+      "categoryId": "V",
+      "revision": 1,
+      "title": "操舵と速度域の手触り",
+      "implementation": "操舵入力、応答曲線、舵角、速度依存、入力機器の違いを設計する。",
+      "experience": "低速でも高速でも、狙った進路へ車体を運べる。",
+      "requiredCriteria": "直線・連続コーナー・逆ハンドルで入力と車体姿勢を同期記録する。最低・最高速度と各機器で応答が合意した範囲に収まり、急な反転や飽和を説明できる。",
+      "additionalCriteria": "車種の個性を残しながら上達が走行ラインに表れる。",
+      "documentPath": "quality/items/V-レース/V01-操舵と速度域の手触り.md"
+    },
+    {
+      "id": "V02",
+      "categoryId": "V",
+      "revision": 1,
+      "title": "加減速と荷重の伝達",
+      "implementation": "アクセル、ブレーキ、旋回による速度・荷重・姿勢の変化を映像と音へ揃えて返す。",
+      "experience": "踏む・抜く・止めるの違いを身体的に理解できる。",
+      "requiredCriteria": "発進・急制動・旋回中の制動で入力、速度、姿勢、制動距離を記録する。音と姿勢が加減速に逆行せず、停止近傍で不意に飛ばない。",
+      "additionalCriteria": "限界へ近づく過程を小さな手掛かりから感じ取れる。",
+      "documentPath": "quality/items/V-レース/V02-加減速と荷重の伝達.md"
+    },
+    {
+      "id": "V03",
+      "categoryId": "V",
+      "revision": 1,
+      "title": "グリップとドリフトの移行",
+      "implementation": "路面、速度、操舵による滑り始めと回復を連続的に伝える。",
+      "experience": "滑りを怖がるだけでなく、制御して楽しめる。",
+      "requiredCriteria": "乾湿・路面境界・ドリフト開始終了で接地と横滑りを記録する。予告のない吸着や速度飛び0件。アーケード補正は意図と条件を明示する。",
+      "additionalCriteria": "補助設定が違っても自分で曲げている感覚を保つ。",
+      "documentPath": "quality/items/V-レース/V03-グリップとドリフトの移行.md"
+    },
+    {
+      "id": "V04",
+      "categoryId": "V",
+      "revision": 1,
+      "title": "走行ラインと先の読み取り",
+      "implementation": "コーナー、幅、障害物、路面変化を進入速度に応じて読めるようにする。",
+      "experience": "初見でも減速と進路を判断できる。",
+      "requiredCriteria": "最速進入・逆光・雨・密集時の見える距離と判断時間を観察する。重要な分岐や障害物が対応不能な直前に現れないことを映像で示す。",
+      "additionalCriteria": "最適ライン以外にも追越しや防御の余地がある。",
+      "documentPath": "quality/items/V-レース/V04-走行ラインと先の読み取り.md"
+    },
+    {
+      "id": "V05",
+      "categoryId": "V",
+      "revision": 1,
+      "title": "追従カメラと速度感",
+      "implementation": "速度、旋回、段差、後方確認に応じて画角と追従を調整する。",
+      "experience": "速さを感じながら進路と車体を見失わない。",
+      "requiredCriteria": "急旋回・衝突・トンネル・後方確認復帰を通常速度で比較する。重要な進路の隠れと不意の反転0件。揺れ軽減時も手掛かりを保つ。",
+      "additionalCriteria": "速度感と長時間の見やすさを両立する。",
+      "documentPath": "quality/items/V-レース/V05-追従カメラと速度感.md"
+    },
+    {
+      "id": "V06",
+      "categoryId": "V",
+      "revision": 1,
+      "title": "車体接触とコース復帰",
+      "implementation": "接触、壁擦り、横転、コース外、復帰位置と無敵時間を定義する。",
+      "experience": "接触の結果に納得し、事故後も競技へ戻れる。",
+      "requiredCriteria": "高速・斜め接触・密集・復帰地点占有で飛び抜けと復帰不能0件。ペナルティ、順位変化、操作再開時刻を記録する。",
+      "additionalCriteria": "復帰が他車の妨害や有利なショートカットにならない。",
+      "documentPath": "quality/items/V-レース/V06-車体接触とコース復帰.md"
+    },
+    {
+      "id": "V07",
+      "categoryId": "V",
+      "revision": 1,
+      "title": "周回・チェックポイント・順位",
+      "implementation": "必須通過、逆走、分岐、周回数、ゴール順の判定根拠を揃える。",
+      "experience": "何位か、あとどれだけかを信頼して競える。",
+      "requiredCriteria": "チェックポイント飛越し・逆走・同着境界・周回遅れで通過ログと表示を照合する。不正周回加算、順位の根拠不明な跳ね0件。",
+      "additionalCriteria": "僅差の勝負をリプレイで納得できる。",
+      "documentPath": "quality/items/V-レース/V07-周回・チェックポイント・順位.md"
+    },
+    {
+      "id": "V08",
+      "categoryId": "V",
+      "revision": 1,
+      "title": "相手車両の駆け引きと補正",
+      "implementation": "追越し、防御、譲り、接触回避を作り、追い付き補正の採否と上限を決める。",
+      "experience": "相手の存在を感じ、技量で競り合える。",
+      "requiredCriteria": "先頭独走・最下位・狭路・密集の入力と相手速度を比較する。規則外の瞬間移動や説明のない限界突破を記録し、補正条件と一致させる。",
+      "additionalCriteria": "相手ごとの走り方が攻略と再挑戦の動機になる。",
+      "documentPath": "quality/items/V-レース/V08-相手車両の駆け引きと補正.md"
+    },
+    {
+      "id": "V09",
+      "categoryId": "V",
+      "revision": 1,
+      "title": "計時・ゴースト・リプレイ",
+      "implementation": "計時基準と車両・路面・補助設定の版を記録し、比較可能な走行だけを並べる。",
+      "experience": "自分の成長や他の走りとの違いを正確に把握できる。",
+      "requiredCriteria": "開始終了境界・ポーズ・再生速度変更で計時を照合する。異条件の記録を同条件扱いせず、ゴーストの位置差と再現範囲を残す。",
+      "additionalCriteria": "区間ごとの小さな改善を分かりやすく振り返れる。",
+      "documentPath": "quality/items/V-レース/V09-計時・ゴースト・リプレイ.md"
+    },
+    {
+      "id": "V10",
+      "categoryId": "V",
+      "revision": 1,
+      "title": "車体の予備動作と微細な反応",
+      "implementation": "操舵の向き、車体のロール、タイヤ、サスペンション、着地の沈みを走行状態へ結び付ける。",
+      "experience": "小さな動きから路面と車体の状態を感じ取れる。",
+      "requiredCriteria": "低速・左右切返し・段差・離着地を通常速度とコマ送りで観察する。車輪の逆回転、接地の不連続、移動に逆らう姿勢変化を記録する。",
+      "additionalCriteria": "音・姿勢・振動が同じ路面の感触を伝える。",
+      "documentPath": "quality/items/V-レース/V10-車体の予備動作と微細な反応.md"
+    },
+    {
+      "id": "J01",
+      "categoryId": "J",
+      "revision": 1,
+      "title": "役割と物語の約束",
+      "implementation": "主人公の立場、できる選択、世界が応える範囲を、序盤の操作と出来事で示す。",
+      "experience": "自分が誰で、何を大切にして行動するかを理解できる。",
+      "requiredCriteria": "初見者が説明した目的と役割を記録し、導入と主要クエストの実際の選択肢を照合する。説明した自由を黙って取り消す場面を残す。",
+      "additionalCriteria": "遊び方そのものが主人公像の表現になる。",
+      "documentPath": "quality/items/J-RPG・ナラティブ/J01-役割と物語の約束.md"
+    },
+    {
+      "id": "J02",
+      "categoryId": "J",
+      "revision": 1,
+      "title": "選択と結果の因果",
+      "implementation": "選択時に分かること、後から分かること、変化する関係と状態を設計する。",
+      "experience": "結果を全部知らなくても、自分の判断として引き受けられる。",
+      "requiredCriteria": "代表分岐で選択前後の会話・状態・後続イベントを記録する。選択文と実行内容の食い違い、結果の無反映0件。意図した不確実さは事前の手掛かりを残す。",
+      "additionalCriteria": "小さな選択が後で自然に思い出される。",
+      "documentPath": "quality/items/J-RPG・ナラティブ/J02-選択と結果の因果.md"
+    },
+    {
+      "id": "J03",
+      "categoryId": "J",
+      "revision": 1,
+      "title": "クエストと進行状態の整合",
+      "implementation": "未受注、進行中、達成、失敗、保留と前提条件を分ける。",
+      "experience": "寄り道しても次の行動と達成状況を理解できる。",
+      "requiredCriteria": "順序違い・先取り達成・主要人物不在・保存再開を確認し、進行不能と二重報酬0件。日誌・会話・世界状態の一致を記録する。",
+      "additionalCriteria": "失敗した依頼も別の物語や選択へつながる。",
+      "documentPath": "quality/items/J-RPG・ナラティブ/J03-クエストと進行状態の整合.md"
+    },
+    {
+      "id": "J04",
+      "categoryId": "J",
+      "revision": 1,
+      "title": "登場人物の知識と記憶",
+      "implementation": "人物ごとに知っている情報、関係、過去の出来事を管理し、台詞へ反映する。",
+      "experience": "人物が自分との出来事を覚えていると感じられる。",
+      "requiredCriteria": "初対面・再会・裏切り・重大事件後の台詞を比較し、未見情報の漏れと死亡者への矛盾した言及0件。例外となる演出は理由を示す。",
+      "additionalCriteria": "同じ用件でも関係や経緯に応じた言い方になる。",
+      "documentPath": "quality/items/J-RPG・ナラティブ/J04-登場人物の知識と記憶.md"
+    },
+    {
+      "id": "J05",
+      "categoryId": "J",
+      "revision": 1,
+      "title": "会話の操作と演出の呼吸",
+      "implementation": "文字送り、音声、字幕、選択肢、スキップ、履歴の進み方を分ける。",
+      "experience": "自分の読む速さで進み、感情の間も味わえる。",
+      "requiredCriteria": "連打・音声途中・字幕変更・選択直前のスキップを確認する。未読の選択確定と台詞の意図しない欠落0件。音声と字幕の時系列を残す。",
+      "additionalCriteria": "速読でも鑑賞でも重要な心情が伝わる。",
+      "documentPath": "quality/items/J-RPG・ナラティブ/J05-会話の操作と演出の呼吸.md"
+    },
+    {
+      "id": "J06",
+      "categoryId": "J",
+      "revision": 1,
+      "title": "成長と物語上の強さ",
+      "implementation": "能力、装備、物語で扱う実力と、戦闘・探索の実際の権限を揃える。",
+      "experience": "強くなった実感が物語でも操作でも続く。",
+      "requiredCriteria": "昇格前後・強装備・低成長で代表場面を比較し、説明と能力制限の矛盾を記録する。演出上の制約は事前に分かる理由を示す。",
+      "additionalCriteria": "数値以外の振る舞いや周囲の反応にも成長が表れる。",
+      "documentPath": "quality/items/J-RPG・ナラティブ/J06-成長と物語上の強さ.md"
+    },
+    {
+      "id": "J07",
+      "categoryId": "J",
+      "revision": 1,
+      "title": "世界の語りと遊びの整合",
+      "implementation": "環境、小物、敵配置、経済、移動のルールから世界を伝える。",
+      "experience": "説明文を読む以外の行動からも世界を理解できる。",
+      "requiredCriteria": "主要設定と実際の行動を対照表にし、緊急の目的中の寄り道など、緊張を壊す条件を観察する。意図した自由と矛盾を分けて記録する。",
+      "additionalCriteria": "探索で見つけたことが台詞や選択の理解を深める。",
+      "documentPath": "quality/items/J-RPG・ナラティブ/J07-世界の語りと遊びの整合.md"
+    },
+    {
+      "id": "J08",
+      "categoryId": "J",
+      "revision": 1,
+      "title": "物語の速度と寄り道",
+      "implementation": "主筋、日常、戦闘、移動、任意会話の密度と区切りを設計する。",
+      "experience": "急かされ過ぎず、長く離れても続きへ戻れる。",
+      "requiredCriteria": "主筋優先と寄り道中心の進行を比較し、重要情報の間隔と中断再開後の理解を記録する。振り返りが未到達の展開を明かさない。",
+      "additionalCriteria": "プレイヤーの寄り道が物語の余韻になる。",
+      "documentPath": "quality/items/J-RPG・ナラティブ/J08-物語の速度と寄り道.md"
+    },
+    {
+      "id": "J09",
+      "categoryId": "J",
+      "revision": 1,
+      "title": "分岐・失敗・エンディングの連続性",
+      "implementation": "分岐条件と収束点、回復できる失敗、取り返せない決定を明示的に管理する。",
+      "experience": "自分の経緯に沿った結末を迎えられる。",
+      "requiredCriteria": "主要分岐と境界条件を固定し、未選択分岐の台詞混入、未達成の功績、到達不能な必須イベント0件。結末までの状態履歴を保存する。",
+      "additionalCriteria": "違う結末でも選択の重みと作品の主題が伝わる。",
+      "documentPath": "quality/items/J-RPG・ナラティブ/J09-分岐・失敗・エンディングの連続性.md"
+    },
+    {
+      "id": "J10",
+      "categoryId": "J",
+      "revision": 1,
+      "title": "主体性と物語の記録",
+      "implementation": "日誌、仲間の反応、振り返りに実際の行動と関係変化を残す。",
+      "experience": "決められた話を追うだけでなく、自分の旅として語れる。",
+      "requiredCriteria": "異なるプレイ方針の記録を比較し、未実行行動の断定や選択の消去0件。初見者が語る印象的な場面とゲーム内証跡を対応させる。",
+      "additionalCriteria": "同じ筋書きでも異なる自分の物語が残る。",
+      "documentPath": "quality/items/J-RPG・ナラティブ/J10-主体性と物語の記録.md"
+    },
+    {
+      "id": "S01",
+      "categoryId": "S",
+      "revision": 1,
+      "title": "意思決定に必要な情報",
+      "implementation": "資源、維持費、範囲、成功条件、確定前の影響を同じ判断の文脈で示す。",
+      "experience": "計画を立て、なぜ成功・失敗したか理解できる。",
+      "requiredCriteria": "建設・移動・取引・戦闘の代表命令で予測と結果を照合する。不明情報は不明と示し、既知の費用や制約の表示漏れ0件を記録する。",
+      "additionalCriteria": "情報過多にせず、長期と短期の判断を行き来できる。",
+      "documentPath": "quality/items/S-SLG・シミュレーション/S01-意思決定に必要な情報.md"
+    },
+    {
+      "id": "S02",
+      "categoryId": "S",
+      "revision": 1,
+      "title": "命令・予約・取消の一貫性",
+      "implementation": "選択対象、命令キュー、予約資源、取消時の返却と実行の区切りを決める。",
+      "experience": "まとめて指示しても意図した順に動いてくれる。",
+      "requiredCriteria": "連打・複数選択・途中取消・対象消失で命令ログと結果を比較する。二重支出、予約残留、意図しない別対象への命令0件。",
+      "additionalCriteria": "長い計画を細かくやり直さず調整できる。",
+      "documentPath": "quality/items/S-SLG・シミュレーション/S02-命令・予約・取消の一貫性.md"
+    },
+    {
+      "id": "S03",
+      "categoryId": "S",
+      "revision": 1,
+      "title": "BTの状態と判断理由",
+      "implementation": "BT（Behavior Tree）を使う場合、分岐条件、優先順位、Success・Failure・Runningと選択理由を追跡できるようにする。",
+      "experience": "部隊や住人の行動を観察して意図を理解できる。",
+      "requiredCriteria": "条件競合・対象消失・到達不能で実行ノードと状態を記録する。永久Runningや意味のない毎フレーム切替0件。BT非採用を品質不良にしない。",
+      "additionalCriteria": "制作者の追跡記録と利用者向けの短い理由表示が対応する。",
+      "documentPath": "quality/items/S-SLG・シミュレーション/S03-BTの状態と判断理由.md"
+    },
+    {
+      "id": "S04",
+      "categoryId": "S",
+      "revision": 1,
+      "title": "BTの割込みと後始末",
+      "implementation": "長い行動の中断、予約解除、目標変更、Blackboardの更新範囲を定義する。",
+      "experience": "危険や新しい命令へ反応し、古い行動に縛られない。",
+      "requiredCriteria": "移動・作業中の割込み、死亡、命令取消を記録する。中断後の重複行動、資源占有残り、別個体への状態漏れ0件。",
+      "additionalCriteria": "行動を頻繁に切り替えても自然な連続性を保てる。",
+      "documentPath": "quality/items/S-SLG・シミュレーション/S04-BTの割込みと後始末.md"
+    },
+    {
+      "id": "S05",
+      "categoryId": "S",
+      "revision": 1,
+      "title": "シミュレーションの時刻と順序",
+      "implementation": "ターンまたは固定刻み、同時イベントの優先順、乱数消費、丸めの規則を定める。",
+      "experience": "処理速度や表示の違いで計画の成否が変わらない。",
+      "requiredCriteria": "同条件の入力列を異なる表示fps・早送りで比較し、主要状態を刻みごとに記録する。決定性を保証する環境と許容差を明記する。",
+      "additionalCriteria": "大規模な場面でも計画を検証しやすい。",
+      "documentPath": "quality/items/S-SLG・シミュレーション/S05-シミュレーションの時刻と順序.md"
+    },
+    {
+      "id": "S06",
+      "categoryId": "S",
+      "revision": 1,
+      "title": "保存・再生の再現性",
+      "implementation": "初期状態、入力列、AI状態、乱数状態、データ版と再生時の互換性を記録する。",
+      "experience": "途中から戻り、同じ原因と結果を振り返れる。",
+      "requiredCriteria": "途中保存からの再開と連続実行を状態ハッシュまたは合意した比較値で照合する。最初の差分時刻を残し、再現できない版を黙って再生しない。",
+      "additionalCriteria": "長い局面でも問題の瞬間を短く切り出せる。",
+      "documentPath": "quality/items/S-SLG・シミュレーション/S06-保存・再生の再現性.md"
+    },
+    {
+      "id": "S07",
+      "categoryId": "S",
+      "revision": 1,
+      "title": "経路・隊列・渋滞の解消",
+      "implementation": "移動能力、通行権、局所回避、隊列の崩れと復元を設計する。",
+      "experience": "部隊が命令を理解し、狭い場所でも仕事へ向かえる。",
+      "requiredCriteria": "対向群・狭路・移動中の障害物追加で到達時間と停滞理由を記録する。永久押し合い、無言の立往生、到達不能への再計算連発0件。",
+      "additionalCriteria": "隊列を保つことと早く進むことを状況で使い分ける。",
+      "documentPath": "quality/items/S-SLG・シミュレーション/S07-経路・隊列・渋滞の解消.md"
+    },
+    {
+      "id": "S08",
+      "categoryId": "S",
+      "revision": 1,
+      "title": "経済・補給・蓄積の可読性",
+      "implementation": "生産、消費、輸送、在庫、維持費の因果と、効果が表れるまでの時間を示す。",
+      "experience": "数字の変化を原因へたどり、先を見て立て直せる。",
+      "requiredCriteria": "供給断・過剰在庫・急拡大で収支と物量を照合する。説明のない生成消失や二重計上0件。反映の遅延と予測誤差を残す。",
+      "additionalCriteria": "大きな経済でも問題の箇所から改善に着手できる。",
+      "documentPath": "quality/items/S-SLG・シミュレーション/S08-経済・補給・蓄積の可読性.md"
+    },
+    {
+      "id": "S09",
+      "categoryId": "S",
+      "revision": 1,
+      "title": "情報制限とAIの公平性",
+      "implementation": "視界、偵察、記憶、不確定情報を分け、AIに与える情報と難易度補正を定義する。",
+      "experience": "相手の行動から学べて、裏をかく意味がある。",
+      "requiredCriteria": "未発見・見失い・偵察更新の前後でAIの判断材料を記録する。許可していない全知情報の利用0件。補正を使う場合は適用範囲を示す。",
+      "additionalCriteria": "制約の中で賢く振る舞う相手との駆け引きになる。",
+      "documentPath": "quality/items/S-SLG・シミュレーション/S09-情報制限とAIの公平性.md"
+    },
+    {
+      "id": "S10",
+      "categoryId": "S",
+      "revision": 1,
+      "title": "速度変更と大規模局面",
+      "implementation": "ポーズ、早送り、処理待ちと命令受付を分け、負荷増加時の可視性を保つ。",
+      "experience": "大量の部隊や長い進行でも自分のペースで考えられる。",
+      "requiredCriteria": "最大予定規模で通常・早送り・ポーズ中の命令を比較し、処理時間と状態進行を残す。命令欠落や二重実行を起こさず、処理遅れを隠さない。",
+      "additionalCriteria": "重要イベントを見逃さず、単純な待ちだけを短縮できる。",
+      "documentPath": "quality/items/S-SLG・シミュレーション/S10-速度変更と大規模局面.md"
+    },
+    {
+      "id": "T01",
+      "categoryId": "T",
+      "revision": 1,
+      "title": "音楽時計と表示の同期",
+      "implementation": "音楽上の位置を基準に、判定・ノーツ表示・演出時刻を揃え、描画fpsから独立させる。",
+      "experience": "目で追う拍と聞こえる拍を同じものとして感じられる。",
+      "requiredCriteria": "長曲・負荷増加・異なるfpsで入力、音声出力、映像の時刻を記録する。ずれの符号・最大値・経時変化が事前の許容範囲に収まる。",
+      "additionalCriteria": "長時間でも拍の位置を信頼して集中できる。",
+      "documentPath": "quality/items/T-リズム・クォンタイズ/T01-音楽時計と表示の同期.md"
+    },
+    {
+      "id": "T02",
+      "categoryId": "T",
+      "revision": 1,
+      "title": "判定窓と入力時刻",
+      "implementation": "入力イベントの時刻で早い・遅いを判定し、受付時刻と描画時刻を分ける。",
+      "experience": "狙ったタイミングの入力が公平に評価される。",
+      "requiredCriteria": "各判定窓の直前・境界・直後、同時入力、低fpsで判定ログを比較する。境界規則と表示が一致し、フレーム落ちで判定幅が変わらない。",
+      "additionalCriteria": "失敗の早遅が分かり、狙って修正できる。",
+      "documentPath": "quality/items/T-リズム・クォンタイズ/T02-判定窓と入力時刻.md"
+    },
+    {
+      "id": "T03",
+      "categoryId": "T",
+      "revision": 1,
+      "title": "遅延補正と機器の変化",
+      "implementation": "音声、表示、入力の遅延補正を区別し、設定範囲と適用対象を示す。",
+      "experience": "自分の機器に合わせて気持ちよく拍を取れる。",
+      "requiredCriteria": "有線・無線・機器切替・設定再起動で補正値と実測差を保存する。符号逆転と二重補正0件。測れない不確実さも明記する。",
+      "additionalCriteria": "専門知識がなくても補正を比較して選べる。",
+      "documentPath": "quality/items/T-リズム・クォンタイズ/T03-遅延補正と機器の変化.md"
+    },
+    {
+      "id": "T04",
+      "categoryId": "T",
+      "revision": 1,
+      "title": "クォンタイズの単位と意図",
+      "implementation": "入力音や演出を拍・小節・細分格子へ寄せる場合、丸め方と待つ上限を定義する。",
+      "experience": "操作への応答を感じながら、音楽として揃った演奏になる。",
+      "requiredCriteria": "格子直前・直後の入力時刻、即時応答、予約先、実発音を照合する。次の拍か最寄りかを明示し、補正後の時刻で生入力の評価を上書きしない。",
+      "additionalCriteria": "即時の手応えと整った発音を両立し、補助の有無も選べる。",
+      "documentPath": "quality/items/T-リズム・クォンタイズ/T04-クォンタイズの単位と意図.md"
+    },
+    {
+      "id": "T05",
+      "categoryId": "T",
+      "revision": 1,
+      "title": "BPM・拍子・スイングの変化",
+      "implementation": "テンポマップ、拍子、休符、スイング、連符を音楽上の位置へ対応させる。",
+      "experience": "速さやノリが変わってもリズムの流れを追える。",
+      "requiredCriteria": "変化点の前後、長い休符、連符境界を波形と時刻表で照合する。累積丸めで拍がずれず、予約イベントを重複・欠落させない。",
+      "additionalCriteria": "機械的な等間隔だけでない揺らぎを表現できる。",
+      "documentPath": "quality/items/T-リズム・クォンタイズ/T05-BPM・拍子・スイングの変化.md"
+    },
+    {
+      "id": "T06",
+      "categoryId": "T",
+      "revision": 1,
+      "title": "譜面と音の対応",
+      "implementation": "音のアクセント、フレーズ、休息と入力配置を対応させ、難度ごとに整理する。",
+      "experience": "音を聞くことが譜面を読む助けになる。",
+      "requiredCriteria": "対象難度の初見と習熟後を観察し、各ノーツの対応音や意図を記録する。聞こえない必須手掛かりや難度外の不意な密度上昇を残す。",
+      "additionalCriteria": "同じ曲でも難度に応じた音楽の楽しみ方がある。",
+      "documentPath": "quality/items/T-リズム・クォンタイズ/T06-譜面と音の対応.md"
+    },
+    {
+      "id": "T07",
+      "categoryId": "T",
+      "revision": 1,
+      "title": "レーンとノーツの視認性",
+      "implementation": "レーン、同時押し、交差、速度変更、判定線の視覚的な優先度を揃える。",
+      "experience": "高速でも押す場所と順番を読み違えにくい。",
+      "requiredCriteria": "最大密度・背景演出・色覚条件で通常速度の誤読場面を記録する。重なりで必要ノーツを隠さず、色以外でも種別を区別できる。",
+      "additionalCriteria": "演出を豊かにしても譜面の読みやすさを保つ。",
+      "documentPath": "quality/items/T-リズム・クォンタイズ/T07-レーンとノーツの視認性.md"
+    },
+    {
+      "id": "T08",
+      "categoryId": "T",
+      "revision": 1,
+      "title": "ホールド・連打・同時入力",
+      "implementation": "押下、保持、離し、再押下、複数機器の入力統合を定義する。",
+      "experience": "複雑な操作も自分の指の動きどおりに届く。",
+      "requiredCriteria": "ホールド終端と次の開始、同時押し上限、フォーカス喪失を確認する。押しっぱなし残留、二重加点、宣言と違う離し判定0件をログで示す。",
+      "additionalCriteria": "入力支援を選んでも達成感と比較条件を保てる。",
+      "documentPath": "quality/items/T-リズム・クォンタイズ/T08-ホールド・連打・同時入力.md"
+    },
+    {
+      "id": "T09",
+      "categoryId": "T",
+      "revision": 1,
+      "title": "ポーズ・再開・練習区間",
+      "implementation": "停止中の時計、再開カウント、シーク時の判定、予約済み音の取消を揃える。",
+      "experience": "練習を繰り返しても曲の途中へ自然に戻れる。",
+      "requiredCriteria": "ノーツ直前・ホールド中・予約音ありで停止再開し、過去音の噴出と二重判定0件。音と譜面の再開位置を記録する。",
+      "additionalCriteria": "苦手区間を速度や範囲を変えて集中して練習できる。",
+      "documentPath": "quality/items/T-リズム・クォンタイズ/T09-ポーズ・再開・練習区間.md"
+    },
+    {
+      "id": "T10",
+      "categoryId": "T",
+      "revision": 1,
+      "title": "発音・得点・演出の一致",
+      "implementation": "入力から発音、判定表示、得点、振動の対応を一つのイベントとして追跡する。",
+      "experience": "成功した拍を音と映像と手応えで確信できる。",
+      "requiredCriteria": "最大同時発音・連打・ミス・通信遅延時のイベント列を保存する。無入力加点、発音の重複、結果と異なる成功演出0件。飽和と遅延も測る。",
+      "additionalCriteria": "派手な場面でも自分が鳴らした音を聞き分けられる。",
+      "documentPath": "quality/items/T-リズム・クォンタイズ/T10-発音・得点・演出の一致.md"
     }
   ]
 }

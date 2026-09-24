@@ -1,6 +1,8 @@
 import { readFile, readdir, mkdir, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { parse } from 'yaml';
+import { criterionIdPattern } from '../shared/criterion-identity.ts';
+import { catalogSchema } from '../shared/catalog.ts';
 const root = new URL('../', import.meta.url);
 const metadata = JSON.parse(await readFile(new URL('config/catalog.json', root), 'utf8'));
 const fields = [['ポイント', 'title'], ['実装内容', 'implementation'], ['達成しうるUX', 'experience'], ['品質達成要件', 'requiredCriteria'], ['追加達成要件', 'additionalCriteria']];
@@ -26,7 +28,7 @@ for (const { directory, file, category } of files) {
   if (!match) throw new Error(file + ': OKF frontmatter missing');
   const front = parse(match[1]); const extension = front['x-elegantia'];
   if (front.type !== 'feature' || front.service !== 'elegantia' || !extension ||
-      !/^[CDAPLGE]\d{2}$/.test(extension.id) || typeof front.title !== 'string' ||
+      !criterionIdPattern.test(extension.id) || typeof front.title !== 'string' ||
       extension.category !== category.id || extension.id[0] !== category.id ||
       file !== extension.id + '-' + safeName(front.title) + '.md' ||
       !Number.isSafeInteger(extension.revision) || extension.revision < 1) throw new Error(file + ': invalid OKF metadata');
@@ -53,6 +55,7 @@ const fingerprint = createHash('sha256').update(JSON.stringify({ metadata, items
 // Location is presentation metadata: a rename must not invalidate evidence for unchanged criteria.
 const catalog = { schemaVersion: 1, ...metadata, version: metadata.version + '+' + fingerprint,
   items: items.map(item => ({ ...item, documentPath: documentPaths.get(item.id) })) };
+catalogSchema.parse(catalog);
 const index = ['# Elegantia 品質基準', '', '個別OKF Markdownが正本です。JSONとこの総覧は生成物です。', '', '基準版: ' + catalog.version, ''];
 index.push('[共通の評価条件・数値案](assessment-policy.md)', '');
 const overview = [...index, policy.replace(/^---[\s\S]*?---\s*/, ''), ''];

@@ -62,7 +62,8 @@ export function App() {
   return <div className="shell">
     <header><a className="brand" href={servicePath('/')}>ELEGANTIA<span>品質を、証拠で磨く。</span></a><span className="edition">QUALITY OBSERVATORY / 01</span></header>
     <main><section className="intro"><p className="eyebrow">審美眼を、共有できる基準へ。</p><h1>その体験は、<br/><em>エレガントか。</em></h1>
-      <p>操作の一瞬から、3DCG作品全体の印象まで。{catalog?.items.length ?? '—'}の観点で品質と試験の証拠を見渡す。</p></section>
+      <p>操作の一瞬から、3DCG作品全体の印象まで。{catalog?.items.length ?? '—'}の観点で品質と試験の証拠を見渡す。</p>
+      <p>全項目の達成は必須ではありません。作品に合う改善目標を選び、可能な限り達成を目指します。</p></section>
       <p className="notice">調査分析はローカル環境のLLMで実行します。サーバから実行はできません<br/>
         <a href="https://github.com/LUDIARS/Elegantia">リポジトリでローカルツールの利用方法を見る →</a></p>
       {mode === 'viewer' && <p className="notice">Cloudflare Access 経由の閲覧です。評価結果と申し送りは読み取りのみで、記録の追加はローカルツールから行います。</p>}

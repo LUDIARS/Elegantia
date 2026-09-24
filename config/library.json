@@ -81,7 +81,7 @@
       "kind": "quality",
       "title": "品質項目テンプレート",
       "path": "quality/templates/品質項目の五部構成.md",
-      "summary": "品質基準を追加するときの下書きです。採番とカテゴリ・revisionを確定した後、itemsの対応カテゴリへ保存します。このテンプレート自体は180項目に数えません。",
+      "summary": "品質基準を追加するときの下書きです。採番とカテゴリ・revisionを確定した後、itemsの対応カテゴリへ保存します。このテンプレート自体は品質項目数に数えません。",
       "qualityIds": [],
       "ludusReferences": []
     }

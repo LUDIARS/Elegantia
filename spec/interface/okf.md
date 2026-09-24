@@ -24,10 +24,12 @@ AIFormatのOKFに合わせてYAML frontmatterにtitle、type: feature、service:
 全見出しを空にしない。YAML titleとポイント本文を一致させる。
 内容変更時はrevisionを増やす。IDの再利用は禁止する。
 カテゴリー定義と期待件数はconfig/catalog.jsonが所有する。
+受理するカテゴリIDと2桁の項目IDの構文はshared/criterion-identity.tsに集約する。カタログ、結果入力、申し送り、テンプレート参照、公開MD経路は同じ定義を使う。IDの構文が正しくても、結果保存時にはカタログに実在するか照合する。
 
 ## 集約
 
 scripts/render-catalog.mjsが全個別MDを読み、書式・ID・見出し順・件数を確認して生成する。
+生成時にも実行時と同じカタログスキーマを適用し、未対応カテゴリや文書パスを配信用JSONへ出力しない。生成スクリプトが直接読むTypeScriptの相対importは、サーバビルド時にrewriteRelativeImportExtensionsでJavaScriptへ書き換える。
 data/catalog.jsonはWeb配信のための派生データで、別の編集正本にしない。
 quality/index.mdは分野別リンク一覧、catalog.mdは全項目を5見出しで並べた総覧。
 カタログ版は基底版と全内容のSHA-256短縮ハッシュで識別する。

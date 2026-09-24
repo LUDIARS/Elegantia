@@ -6,7 +6,7 @@
   "membership": [
     { "pathPattern": "(^|/)(shared/library\\.ts|scripts/render-library\\.mjs|src/http/library\\.ts|web/src/Library\\.tsx)$" },
     {
-      "pathPattern": "(^|/)shared/catalog\\.ts$"
+      "pathPattern": "(^|/)shared/(catalog|criterion-identity)\\.ts$"
     },
     {
       "pathPattern": "(^|/)src/catalog/"

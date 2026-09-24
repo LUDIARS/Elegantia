@@ -3,6 +3,7 @@ import { serveStatic } from '@hono/node-server/serve-static';
 import { readFile } from 'node:fs/promises';
 import type { Writer } from '@ludiars/vestigium';
 import type { Catalog } from '../../shared/catalog.js';
+import { criterionIdPattern } from '../../shared/criterion-identity.js';
 import { buildOverview } from '../../shared/coverage.js';
 import { contextSchema } from '../../shared/results.js';
 import { ResultRepository } from '../db/repository.js';
@@ -34,7 +35,8 @@ export function createApp(deps: AppDependencies): Hono {
     if (!allowedHost(c.req.header('host'), config.hosts)) return c.json({ error: 'Host not allowed' }, 403);
     const origin = c.req.header('origin');
     if (origin && !config.origins.has(origin)) return c.json({ error: 'Origin not allowed' }, 403);
-    const isPublicContent = publicPaths.has(c.req.path) || /^\/api\/items\/[CDAPLGE]\d{2}\/document$/.test(c.req.path)
+    const criterionDocument = /^\/api\/items\/([^/]+)\/document$/.exec(c.req.path);
+    const isPublicContent = publicPaths.has(c.req.path) || (criterionDocument !== null && criterionIdPattern.test(criterionDocument[1]))
       || /^\/api\/library\/[^/]+\/document$/.test(c.req.path);
     if (c.req.path.startsWith('/api/') && !isPublicContent) {
       const level = await levelFor(c);

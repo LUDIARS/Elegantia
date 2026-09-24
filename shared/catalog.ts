@@ -1,12 +1,13 @@
 import { z } from 'zod';
+import { categorySchema, criterionIdSchema, criterionDocumentPathPattern } from './criterion-identity.ts';
 
-export const categorySchema = z.enum(['C', 'D', 'A', 'P', 'L', 'G', 'E']);
+export { categorySchema } from './criterion-identity.ts';
 export const criterionSchema = z.object({
-  id: z.string().regex(/^[CDAPLGE]\d{2}$/),
+  id: criterionIdSchema,
   categoryId: categorySchema,
   revision: z.number().int().positive(),
   title: z.string().min(1),
-  documentPath: z.string().regex(/^quality\/items\/[CDAPLGE]-[^/\\\x00-\x1f]+\/[CDAPLGE]\d{2}-[^/\\\x00-\x1f]+\.md$/),
+  documentPath: z.string().regex(criterionDocumentPathPattern),
   implementation: z.string().min(1),
   experience: z.string().min(1),
   requiredCriteria: z.string().min(1),
