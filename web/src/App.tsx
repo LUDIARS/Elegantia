@@ -60,8 +60,8 @@ export function App() {
     && (!filter || overview?.items.some(row => row.criterion.id === item.id && (row.presence === filter || row.latest?.verdict === filter)))) ?? [];
   const item = catalog?.items.find(row => row.id === selected);
   return <div className="shell">
-    <header><a className="brand" href={servicePath('/')}>ELEGANTIA<span>品質を、証拠で磨く。</span></a><span className="edition">QUALITY OBSERVATORY / 01</span></header>
-    <main><section className="intro"><p className="eyebrow">審美眼を、共有できる基準へ。</p><h1>その体験は、<br/><em>エレガントか。</em></h1>
+    <header><a className="brand" href={servicePath('/')}>ELEGANTIA</a><span className="edition">QUALITY OBSERVATORY / 01</span></header>
+    <main><section className="intro"><h1>品質項目</h1>
       <p>操作の一瞬から、3DCG作品全体の印象まで。{catalog?.items.length ?? '—'}の観点で品質と試験の証拠を見渡す。</p>
       <p>全項目の達成は必須ではありません。作品に合う改善目標を選び、可能な限り達成を目指します。</p>
       <p>メカニクス解析でルール・報酬・進行の関係をたどり、上位設計の歪みを修正案へつなげます。</p></section>
@@ -99,7 +99,7 @@ export function App() {
         {canView && project && <HumanReview key={project + item.id} project={project} itemId={item.id} onSaved={reload} canWrite={isLocal} />}
         {isLocal && context.success && context.data.product === project && <ResultForm key={query + item.id} catalog={catalog} item={item} context={context.data} onSaved={reload} />}
         {canView && context.success && context.data.product === project && <History key={query + item.id + refresh} product={context.data.product} itemId={item.id} refresh={refresh} />}
-      </aside> : <aside className="detail empty"><p className="eyebrow">THE STANDARD</p><h2>ひとつの項目から、<br/>体験の質を見直す。</h2><p>項目を選ぶと、実装内容・UX・達成要件と試験履歴を確認できます。</p></aside>}</div>
+      </aside> : <aside className="detail empty"><h2>項目の詳細</h2><p>項目を選ぶと、実装内容・UX・達成要件と試験履歴を確認できます。</p></aside>}</div>
       <section className="exports"><a href={servicePath('/api/catalog.md')} download>基準をMarkdownで保存 ↓</a><a href={servicePath('/api/catalog')} download="elegantia-catalog.json">基準JSON ↓</a>
         {canView && context.success && context.data.product === project && <a href={servicePath('/api/results/export?' + new URLSearchParams(context.data))} download>この条件の結果JSON ↓</a>}
         {isLocal && <ImportResults onSaved={reload} />}</section>
