@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Library } from './Library.js';
+import { Antipatterns } from './Antipatterns.js';
 import type { Catalog } from '../../shared/catalog.js';
 import type { Overview } from '../../shared/coverage.js';
 import { contextSchema, verdictLabels } from '../../shared/results.js';
@@ -85,6 +86,7 @@ export function App() {
         </select></label>}<button onClick={reload}>更新</button></div>
       <nav className="categories" aria-label="品質分野"><button aria-pressed={!category} onClick={() => setCategory('')}>すべて · {catalog?.items.length ?? '—'}</button>
         {catalog?.categories.map(c => <button aria-pressed={category === c.id} key={c.id} onClick={() => setCategory(c.id)}>{c.name} · {c.count}</button>)}</nav>
+      <Antipatterns search={search} refresh={refresh} />
       <div className="workspace"><section className="catalog" aria-label="品質基準一覧"><p className="muted">{visible.length} 項目</p>
         {visible.map(row => { const coverage = overview?.items.find(c => c.criterion.id === row.id); return <button className={'criterion ' + (selected === row.id ? 'selected' : '')} key={row.id} onClick={() => setSelected(row.id)} aria-expanded={selected === row.id}>
           <span className="item-id">{row.id}</span><span className="item-copy"><strong>{row.title}</strong><span>{row.experience}</span></span>

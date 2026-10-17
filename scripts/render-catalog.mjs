@@ -1,15 +1,15 @@
 import { readFile, readdir, mkdir, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { parse } from 'yaml';
 import { criterionIdPattern } from '../shared/criterion-identity.ts';
 import { catalogSchema } from '../shared/catalog.ts';
+import { antipatternDirectory, okfFields as fields, parseOkfDocument, safeName } from './okf-document.mjs';
 const root = new URL('../', import.meta.url);
 const metadata = JSON.parse(await readFile(new URL('config/catalog.json', root), 'utf8'));
-const fields = [['ポイント', 'title'], ['実装内容', 'implementation'], ['達成しうるUX', 'experience'], ['品質達成要件', 'requiredCriteria'], ['追加達成要件', 'additionalCriteria']];
 const source = new URL('quality/items/', root);
-const safeName = value => value.normalize('NFC').replace(/[<>:"/\\|?*\x00-\x1f]/g, '・').replace(/[. ]+$/, '');
 const expectedDirectories = new Set(metadata.categories.map(category => safeName(category.id + '-' + category.name)));
 for (const entry of await readdir(source, { withFileTypes: true })) {
+  // Antipatterns share the OKF layout but are compiled by render-antipatterns.mjs, outside the criteria count.
+  if (entry.name === antipatternDirectory) continue;
   if (!entry.isDirectory() || !expectedDirectories.has(entry.name)) throw new Error('Unknown category directory: ' + entry.name);
 }
 const files = [];
@@ -23,25 +23,15 @@ const items = [];
 const documentPaths = new Map();
 const policy = await readFile(new URL('quality/assessment-policy.md', root), 'utf8');
 for (const { directory, file, category } of files) {
-  const raw = (await readFile(new URL(encodeURIComponent(directory) + '/' + encodeURIComponent(file), source), 'utf8')).replace(/\r\n/g, '\n');
-  const match = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(raw);
-  if (!match) throw new Error(file + ': OKF frontmatter missing');
-  const front = parse(match[1]); const extension = front['x-elegantia'];
+  const raw = await readFile(new URL(encodeURIComponent(directory) + '/' + encodeURIComponent(file), source), 'utf8');
+  const { front, sections } = parseOkfDocument(raw, file); const extension = front['x-elegantia'];
   if (front.type !== 'feature' || front.service !== 'elegantia' || !extension ||
       !criterionIdPattern.test(extension.id) || typeof front.title !== 'string' ||
       extension.category !== category.id || extension.id[0] !== category.id ||
       file !== extension.id + '-' + safeName(front.title) + '.md' ||
       !Number.isSafeInteger(extension.revision) || extension.revision < 1) throw new Error(file + ': invalid OKF metadata');
-  const headings = [...match[2].matchAll(/^## (.+)$/gm)];
-  if (headings.length !== fields.length || headings.some((heading, index) => heading[1] !== fields[index][0]))
-    throw new Error(file + ': expected five standard headings in order');
-  const item = { id: extension.id, categoryId: extension.category, revision: extension.revision };
-  for (let i = 0; i < headings.length; i++) {
-    const value = match[2].slice(headings[i].index + headings[i][0].length, headings[i + 1]?.index).trim();
-    if (!value) throw new Error(file + ': empty section');
-    item[fields[i][1]] = value;
-  }
-  if (front.title !== item.title) throw new Error(file + ': title mismatch');
+  // Section keys keep the OKF heading order so the catalog fingerprint is unchanged.
+  const item = { id: extension.id, categoryId: extension.category, revision: extension.revision, ...sections };
   documentPaths.set(item.id, 'quality/items/' + directory + '/' + file);
   items.push(item);
 }
@@ -57,7 +47,7 @@ const catalog = { schemaVersion: 1, ...metadata, version: metadata.version + '+'
   items: items.map(item => ({ ...item, documentPath: documentPaths.get(item.id) })) };
 catalogSchema.parse(catalog);
 const index = ['# Elegantia 品質基準', '', '個別OKF Markdownが正本です。JSONとこの総覧は生成物です。', '', '基準版: ' + catalog.version, ''];
-index.push('[共通の評価条件・数値案](assessment-policy.md)', '');
+index.push('[共通の評価条件・数値案](assessment-policy.md)', '', '[アンチパターン](antipatterns.md)', '');
 const overview = [...index, policy.replace(/^---[\s\S]*?---\s*/, ''), ''];
 for (const category of metadata.categories) {
   index.push('## ' + category.name, '');

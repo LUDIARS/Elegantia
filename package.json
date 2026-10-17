@@ -14,7 +14,7 @@
     "build": "tsc -p tsconfig.server.json && vite build",
     "typecheck": "node node_modules/typescript/bin/tsc --noEmit -p tsconfig.json",
     "start": "node dist/src/server.js",
-    "catalog:docs": "node scripts/render-catalog.mjs && node scripts/render-library.mjs",
+    "catalog:docs": "node scripts/render-catalog.mjs && node scripts/render-antipatterns.mjs && node scripts/render-library.mjs",
     "audit:fix": "npm audit fix --ignore-scripts"
   },
   "dependencies": {

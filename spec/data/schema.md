@@ -20,7 +20,18 @@ sequence主キー、request_id一意、project/item_id、OK/NG、comment、recor
 | 品質基準 | 個別OKF Markdown | Gitレビュー・版管理 |
 | 検索用カタログ | Markdownから生成したJSON | 再生成可能 |
 | 試験結果・証拠参照 | ローカルSQLite | Git管理対象外、DBバックアップ |
+| アンチパターン（カタログ） | quality/items/AP-アンチパターン/のOKF Markdown | Gitレビュー・版管理、data/antipatterns.jsonへ生成 |
+| アンチパターン（Genius由来） | ローカルSQLite | Git管理対象外、DBバックアップ |
 | 稼働ログ | Vestigium JSONL | 結果本文・秘密・URLを記録しない |
+
+## アンチパターン
+
+migrations/003_antipatterns.sqlがantipatternsを追加する。
+idは主キーで`AP-G-`とsource_refのSHA-256先頭12桁。source_refは一意（`genius:card:<id>`）。
+revisionは1以上の整数、created_atはサーバが生成するISO 8601。
+payloadはtitle、summary、detect、fix、tags、augurのJSONでjson_valid制約を置き、読み出し時にshared/antipattern.tsで検証する。
+登録はINSERT ... ON CONFLICT(source_ref) DO NOTHINGの1文で行い、同じsource_refは既存行を返して更新しない。修正・削除APIは提供しない。
+カタログ項目はファイル所有でDBに複製しない。
 
 ## test_results
 

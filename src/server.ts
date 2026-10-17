@@ -8,6 +8,8 @@ import { loadCatalog } from './catalog/load.js';
 import { connectDatabase } from './db/connect.js';
 import { ResultRepository } from './db/repository.js';
 import { HumanReviews } from './db/human-reviews.js';
+import { AntipatternStore } from './db/antipatterns.js';
+import { loadAntipatternCatalog } from './catalog/antipatterns.js';
 import { createApp } from './http/app.js';
 import { attachSocket } from './http/socket.js';
 import { CfAccessVerifier } from './runtime/cf-access.js';
@@ -21,13 +23,15 @@ async function main(): Promise<void> {
   await access(resolve(config.staticRoot, 'index.html'));
   await access(config.documentPath);
   const catalog = await loadCatalog(config.catalogPath);
+  const antipatternCatalog = await loadAntipatternCatalog(resolve(root, 'data/antipatterns.json'));
   const logger = createLogger(resolve(root, config.logsDir));
   let database: Awaited<ReturnType<typeof connectDatabase>>;
   try { database = await connectDatabase(config.databasePath, resolve(root, 'migrations/001_results.sql')); }
   catch (error) { logger.write({ level: 'error', msg: 'Database initialization failed' }); await logger.close(); throw error; }
   const repository = new ResultRepository(database.db, () => new Date());
   const cfAccess = config.cfAccess ? new CfAccessVerifier(config.cfAccess) : undefined;
-  const app = createApp({ config, catalog, repository, logger, ping: database.ping, reviews: new HumanReviews(database.db, () => new Date()), cfAccess });
+  const app = createApp({ config, catalog, repository, logger, ping: database.ping, reviews: new HumanReviews(database.db, () => new Date()),
+    antipatternCatalog, antipatterns: new AntipatternStore(database.db, () => new Date()), cfAccess });
   const server = serve({ fetch: app.fetch, hostname: config.host, port: config.port });
   if (!(server instanceof Server)) {
     server.close(); await database.close(); await logger.close();

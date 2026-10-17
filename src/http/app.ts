@@ -16,11 +16,15 @@ import type { CfAccessVerifier } from '../runtime/cf-access.js';
 import type { AccessLevel } from '../../shared/local.js';
 import { localRouter } from './local.js';
 import type { HumanReviews } from '../db/human-reviews.js';
+import type { AntipatternCatalog } from '../../shared/antipattern.js';
+import type { AntipatternStore } from '../db/antipatterns.js';
+import { antipatternRouter } from './antipatterns.js';
 
 export interface AppDependencies {
   catalog: Catalog; repository: ResultRepository; config: ServerConfig; logger: Writer;
   ping: () => Promise<void>;
   reviews: HumanReviews;
+  antipatternCatalog: AntipatternCatalog; antipatterns: AntipatternStore;
   cfAccess?: CfAccessVerifier;
 }
 export function createApp(deps: AppDependencies): Hono {
@@ -30,7 +34,9 @@ export function createApp(deps: AppDependencies): Hono {
     mode: config.mode, port: config.port, host: c.req.header('host'), origin: c.req.header('origin'),
     assertion: c.req.header('cf-access-jwt-assertion'), verifier: deps.cfAccess,
   });
-  const publicPaths = new Set(['/api/runtime', '/api/health', '/api/catalog', '/api/catalog.md', '/api/policy', '/api/library']);
+  const publicPaths = new Set(['/api/runtime', '/api/health', '/api/catalog', '/api/catalog.md', '/api/policy', '/api/library',
+    // POST here is loopback-only; the router checks the caller itself rather than the viewer level.
+    '/api/antipatterns']);
   app.use('*', async (c, next) => {
     if (!allowedHost(c.req.header('host'), config.hosts)) return c.json({ error: 'Host not allowed' }, 403);
     const origin = c.req.header('origin');
@@ -61,6 +67,8 @@ export function createApp(deps: AppDependencies): Hono {
   app.get('/api/runtime', async c => c.json({ mode: await levelFor(c) }));
   app.route('/api/local', localRouter(config, deps.reviews, catalog));
   app.route('/api/library', libraryRouter(config.root));
+  app.route('/api/antipatterns', antipatternRouter({ catalog: deps.antipatternCatalog, store: deps.antipatterns,
+    port: config.port, maxPayloadBytes: config.maxPayloadBytes, logger }));
   app.get('/api/policy', async c => c.json({ markdown: await readFile(config.root + '/quality/assessment-policy.md', 'utf8') }));
   app.get('/api/items/:id/document', async c => {
     const id = c.req.param('id');

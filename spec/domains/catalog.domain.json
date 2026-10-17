@@ -4,7 +4,9 @@
   "presetRules": [],
   "templateRules": [],
   "membership": [
-    { "pathPattern": "(^|/)(shared/library\\.ts|scripts/render-library\\.mjs|src/http/library\\.ts|web/src/Library\\.tsx)$" },
+    {
+      "pathPattern": "(^|/)(shared/library\\.ts|scripts/render-library\\.mjs|src/http/library\\.ts|web/src/Library\\.tsx)$"
+    },
     {
       "pathPattern": "(^|/)shared/(catalog|criterion-identity)\\.ts$"
     },
@@ -13,12 +15,16 @@
     },
     {
       "pathPattern": "(^|/)scripts/render-catalog\\.mjs$"
+    },
+    {
+      "pathPattern": "(^|/)(shared/antipattern\\.ts|scripts/(render-antipatterns|okf-document)\\.mjs|src/http/antipatterns\\.ts|src/db/antipatterns\\.ts|src/runtime/loopback-request\\.ts|web/src/Antipatterns\\.tsx)$"
     }
   ],
   "specRefs": [
     "spec/feature/content-library.md",
     "spec/feature/mechanics-analysis.md",
     "spec/ux/product.md",
-    "spec/feature/result-tracking.md"
+    "spec/feature/result-tracking.md",
+    "spec/feature/antipatterns.md"
   ]
 }

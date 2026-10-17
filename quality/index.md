@@ -6,6 +6,8 @@
 
 [共通の評価条件・数値案](assessment-policy.md)
 
+[アンチパターン](antipatterns.md)
+
 ## 共通品質
 
 - [C01 即時の受付](items/C-%E5%85%B1%E9%80%9A%E5%93%81%E8%B3%AA/C01-%E5%8D%B3%E6%99%82%E3%81%AE%E5%8F%97%E4%BB%98.md)

@@ -26,6 +26,13 @@ AIFormatのOKFに合わせてYAML frontmatterにtitle、type: feature、service:
 カテゴリー定義と期待件数はconfig/catalog.jsonが所有する。
 受理するカテゴリIDと2桁の項目IDの構文はshared/criterion-identity.tsに集約する。カタログ、結果入力、申し送り、テンプレート参照、公開MD経路は同じ定義を使う。IDの構文が正しくても、結果保存時にはカタログに実在するか照合する。
 
+## アンチパターン
+
+`quality/items/AP-アンチパターン/AP01-<タイトル>.md` に同じ5見出しで置く。frontmatterはdomain: antipattern、`x-elegantia`にid（AP+2桁）、category: AP、revision、createdAtを持つ。
+さらに`x-elegantia`へレビュー用のdetect（兆候の配列）、fix（推奨する直し方）、augur（metric・threshold・unit・percentile・scopeの組、またはnull）を持たせる。
+5見出しの意味は、ポイント=名称、実装内容=避けるべき実装（APIのsummary）、達成しうるUX=避けたときの体験、品質達成要件=レビュー・計測で落とす条件、追加達成要件=望ましい追加対応。
+アンチパターンは品質基準の件数・カテゴリ・カタログ版に含めず、render-antipatterns.mjsがdata/antipatterns.jsonとquality/antipatterns.mdを生成する。
+
 ## 集約
 
 scripts/render-catalog.mjsが全個別MDを読み、書式・ID・見出し順・件数を確認して生成する。

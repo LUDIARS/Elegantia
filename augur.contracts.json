@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "contractsDir": "src/contracts",
+  "importFrom": "../contract-runtime.js",
+  "runtimeFile": "src/contract-runtime.ts",
+  "contracts": [
+    {
+      "id": "C-1",
+      "criterion": "C-1 loadAntipatternCatalog(path): OKF から生成したカタログは AP01〜AP03 を順に持ち、全項目が detect・fix を持ち、AP01/AP02 は api_latency p95 <= 1000ms (scope *)、AP03 は augur null",
+      "symbol": "loadAntipatternCatalog",
+      "file": "src/catalog/antipatterns.ts",
+      "module": "src/contracts/antipattern-catalog.contract.ts",
+      "mode": "observe",
+      "sample": 1
+    },
+    {
+      "id": "C-2",
+      "criterion": "C-2 mergeAntipatterns(catalog, stored): GET /api/antipatterns はカタログ項目を順に並べた後に Genius 由来の保存項目を並べ、どちらも欠かさない",
+      "symbol": "mergeAntipatterns",
+      "file": "src/http/antipatterns.ts",
+      "module": "src/contracts/antipattern-merge.contract.ts",
+      "mode": "observe",
+      "sample": 1
+    },
+    {
+      "id": "C-3",
+      "criterion": "C-3 registerAntipattern(db, now, raw): POST の登録 ID は AP-G-<sha256(sourceRef) 先頭12桁> で、同じ sourceRef は同じ ID を返す (sourceRef 冪等)",
+      "symbol": "registerAntipattern",
+      "file": "src/db/antipatterns.ts",
+      "module": "src/contracts/antipattern-register.contract.ts",
+      "mode": "observe",
+      "sample": 1
+    },
+    {
+      "id": "C-4",
+      "criterion": "C-4 isLoopbackRequest(port, request): 接続元が loopback、Host が 127.0.0.1/localhost:<port>、プロキシヘッダ無し、Origin 無しかローカルのときだけ true (POST は loopback 限定)",
+      "symbol": "isLoopbackRequest",
+      "file": "src/runtime/loopback-request.ts",
+      "module": "src/contracts/loopback-request.contract.ts",
+      "mode": "observe",
+      "sample": 1
+    }
+  ]
+}
