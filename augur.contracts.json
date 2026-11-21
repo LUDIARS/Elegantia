@@ -42,7 +42,7 @@
     },
     {
       "id": "C-5",
-      "criterion": "C-5 buildCriteria(catalog): 全品質基準を元のカテゴリと順序で一度ずつ収録し、評価に必要な項目と観点のヒントを保持する",
+      "criterion": "C-5 buildCriteria(catalog): 全品質基準を元のカテゴリと順序で一度ずつ収録し、評価に必要な項目と観点のヒントを保持する。カテゴリIの全項目にux・gameの順で観点を付与する",
       "symbol": "buildCriteria",
       "file": "src/catalog/playtest-skill.ts",
       "module": "src/contracts/playtest-skill-criteria.contract.ts",

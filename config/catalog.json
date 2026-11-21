@@ -1,18 +1,18 @@
 {
   "id": "elegantia-quality",
-  "version": "2026-09-25.1",
+  "version": "2026-11-22.1",
   "title": "Elegantia 品質達成カタログ",
   "description": "各項目の実装内容・達成するUX・必須要件・追加要件を管理する。カタログの存在は試験実施や合格を意味しない。",
   "categories": [
     {
       "id": "C",
       "name": "共通品質",
-      "count": 30
+      "count": 34
     },
     {
       "id": "D",
       "name": "ゲーム全般",
-      "count": 20
+      "count": 23
     },
     {
       "id": "A",
@@ -37,7 +37,7 @@
     {
       "id": "E",
       "name": "Elegantia",
-      "count": 15
+      "count": 16
     },
     {
       "id": "R",
@@ -83,6 +83,11 @@
       "id": "M",
       "name": "メカニクス解析",
       "count": 12
+    },
+    {
+      "id": "I",
+      "name": "AI・生成体験",
+      "count": 10
     }
   ]
 }

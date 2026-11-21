@@ -3,6 +3,8 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { parse } from 'yaml';
+import { catalogSchema } from '../shared/catalog.ts';
+import { criterionIdSchema } from '../shared/criterion-identity.ts';
 import { buildPlaytestSkill } from '../src/catalog/playtest-skill.ts';
 
 const root = new URL('../', import.meta.url);
@@ -22,12 +24,13 @@ test('renderer returns byte-identical output and the checked-in bundle is curren
   }
 });
 
-test('criteria contain all 320 unique items in source order with the consumer fields', () => {
+test('criteria contain all 338 unique items in source order with the consumer fields', () => {
   const categories = JSON.parse(bundle['references/criteria-by-category.json']);
   assert.deepEqual(Object.keys(categories), catalog.categories.map(category => category.id));
   const items = Object.values(categories).flat();
-  assert.equal(items.length, 320);
-  assert.equal(new Set(items.map(item => item.id)).size, 320);
+  assert.equal(catalog.items.length, 338);
+  assert.equal(items.length, catalog.items.length);
+  assert.equal(new Set(items.map(item => item.id)).size, catalog.items.length);
   assert.deepEqual(items.map(item => item.id), catalog.items.map(item => item.id));
   for (const { id, name, count } of catalog.categories) {
     assert.equal(categories[id].length, count);
@@ -42,10 +45,33 @@ test('criteria contain all 320 unique items in source order with the consumer fi
   }
 });
 
+test('the new criteria use the shared identity and AI experience has both review aspects', async () => {
+  assert.equal(catalog.categories.length, 17);
+  assert.deepEqual(catalog.categories.at(-1), { id: 'I', name: 'AI・生成体験', count: 10 });
+  const aiIds = ['I01', 'I02', 'I03', 'I04', 'I05', 'I06', 'I07', 'I08', 'I09', 'I10'];
+  const expectedIds = ['C31', 'C32', 'C33', 'C34', 'D21', 'D22', 'D23', 'E16', ...aiIds];
+  const categories = JSON.parse(bundle['references/criteria-by-category.json']);
+  assert.deepEqual(categories.I.map(item => item.id), aiIds);
+  for (const item of categories.I) assert.deepEqual(item.aspects, ['ux', 'game']);
+
+  const itemsById = new Map(catalogSchema.parse(catalog).items.map(item => [item.id, item]));
+  for (const id of expectedIds) {
+    const item = itemsById.get(id);
+    assert.ok(item, id);
+    assert.equal(item.revision, 1, id);
+    const document = await read(item.documentPath);
+    const link = document.match(/\[評価条件\]\(([^)]+)\)/);
+    assert.ok(link, id);
+    const documentUrl = new URL(item.documentPath, root);
+    assert.equal(new URL(link[1], documentUrl).href, new URL('quality/assessment-policy.md', root).href, id);
+  }
+  assert.equal(criterionIdSchema.safeParse('I001').success, false);
+});
+
 test('manifest verifies every payload and the antipattern excerpt matches the catalog', () => {
   const manifest = JSON.parse(bundle['manifest.json']);
   assert.equal(manifest.catalogVersion, catalog.version);
-  assert.equal(manifest.criteriaCount, 320);
+  assert.equal(manifest.criteriaCount, catalog.items.length);
   const excerpt = JSON.parse(bundle['references/antipatterns.json']);
   assert.equal(excerpt.version, antipatterns.version);
   assert.equal(manifest.antipatternCount, excerpt.items.length);

@@ -29,6 +29,9 @@ export default {
         if (!criterion.aspects.length || criterion.aspects.some(aspect => !['ux', 'control', 'game'].includes(aspect))) {
           return 'Invalid aspect hints for ' + item.id;
         }
+        if (category.id === 'I' && criterion.aspects.join(',') !== 'ux,game') {
+          return 'AI experience criteria must provide ux and game aspect hints: ' + item.id;
+        }
       }
     }
     return true;
