@@ -1,7 +1,7 @@
 {
   "version": 1,
   "contractsDir": "src/contracts",
-  "importFrom": "../contract-runtime.js",
+  "importFrom": "../contract-runtime.ts",
   "runtimeFile": "src/contract-runtime.ts",
   "contracts": [
     {
@@ -37,6 +37,24 @@
       "symbol": "isLoopbackRequest",
       "file": "src/runtime/loopback-request.ts",
       "module": "src/contracts/loopback-request.contract.ts",
+      "mode": "observe",
+      "sample": 1
+    },
+    {
+      "id": "C-5",
+      "criterion": "C-5 buildCriteria(catalog): 全品質基準を元のカテゴリと順序で一度ずつ収録し、評価に必要な項目と観点のヒントを保持する",
+      "symbol": "buildCriteria",
+      "file": "src/catalog/playtest-skill.ts",
+      "module": "src/contracts/playtest-skill-criteria.contract.ts",
+      "mode": "observe",
+      "sample": 1
+    },
+    {
+      "id": "C-6",
+      "criterion": "C-6 buildPlaytestSkill(catalog, antipatterns, policy): 版・件数・SHA-256 が収録内容と一致し、スキルの名前と版を frontmatter に持つ",
+      "symbol": "buildPlaytestSkill",
+      "file": "src/catalog/playtest-skill.ts",
+      "module": "src/contracts/playtest-skill-bundle.contract.ts",
       "mode": "observe",
       "sample": 1
     }

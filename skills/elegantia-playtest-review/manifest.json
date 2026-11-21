@@ -1,0 +1,10 @@
+{
+  "catalogVersion": "2026-09-25.1+7dda08cfc1ca",
+  "criteriaCount": 320,
+  "antipatternCount": 3,
+  "sha256": {
+    "SKILL.md": "2f120747a788f931696ddd8d6bb44fe79c7fcde0f429cfc747df17dff39d7259",
+    "references/criteria-by-category.json": "50e89d23701f72085e330b244a78074a16790358d39222942edf0cb2ebcdca3c",
+    "references/antipatterns.json": "f13c3fd44d0ce0b0aa168a0b3be2ecc724d65f978d6d51fe4838335b0d48d0b0"
+  }
+}

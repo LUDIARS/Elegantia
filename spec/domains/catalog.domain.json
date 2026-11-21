@@ -18,6 +18,9 @@
     },
     {
       "pathPattern": "(^|/)(shared/antipattern\\.ts|scripts/(render-antipatterns|okf-document)\\.mjs|src/http/antipatterns\\.ts|src/db/antipatterns\\.ts|src/runtime/loopback-request\\.ts|web/src/Antipatterns\\.tsx)$"
+    },
+    {
+      "pathPattern": "(^|/)(scripts/render-playtest-skill\\.mjs|src/contracts/playtest-skill-(criteria|bundle)\\.contract\\.ts|tests/playtest-skill\\.test\\.mjs|skills/elegantia-playtest-review/)"
     }
   ],
   "specRefs": [
@@ -25,6 +28,7 @@
     "spec/feature/mechanics-analysis.md",
     "spec/ux/product.md",
     "spec/feature/result-tracking.md",
-    "spec/feature/antipatterns.md"
+    "spec/feature/antipatterns.md",
+    "spec/feature/playtest-review-skill.md"
   ]
 }
