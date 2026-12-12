@@ -29,3 +29,29 @@ test('local mode requires local Host and local Origin; a public Tunnel stays pub
   assert.equal(isLocalAccess('public',17860,'localhost:17860'),false);
   assert.equal(isLocalAccess('local',17860,'localhost:17860.evil.test'),false);
 });
+
+test('public UX template links to independent first-use criteria and downloadable evidence requirements', async () => {
+  const root = fileURLToPath(new URL('../', import.meta.url));
+  const config = await loadConfig(root, { ELEGANTIA_PUBLIC_URL: 'https://el.example.test' });
+  const catalog = await loadCatalog(root + '/data/catalog.json');
+  const app = createApp({config, catalog, repository: {}, reviews: {}, logger: { write() {} }, ping: async () => {}});
+  async function get(path) {
+    const response = await app.request('https://el.example.test/api/' + path, {headers:{host:'el.example.test'}});
+    assert.equal(response.status, 200, path);
+    return response;
+  }
+  const {entries} = await (await get('library')).json();
+  const template = entries.find(entry => entry.id === 'template-4');
+  assert.equal(await (await get('library/template-4/document')).text(), template.markdown);
+  const {items} = await (await get('catalog')).json();
+  const overview = await (await get('catalog.md')).text();
+  for (const [id, term] of [['C35', '視線誘導'], ['C36', 'UX導線']]) {
+    assert.ok(template.qualityIds.includes(id));
+    assert.ok(template.markdown.includes(id));
+    const item = items.find(row => row.id === id);
+    assert.ok(item.title.includes(term));
+    const document = await (await get('items/' + id + '/document')).text();
+    assert.ok(document.includes(item.requiredCriteria));
+    assert.ok(overview.includes(item.requiredCriteria));
+  }
+});

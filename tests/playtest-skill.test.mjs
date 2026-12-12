@@ -24,11 +24,11 @@ test('renderer returns byte-identical output and the checked-in bundle is curren
   }
 });
 
-test('criteria contain all 338 unique items in source order with the consumer fields', () => {
+test('criteria contain all 340 unique items in source order with the consumer fields', () => {
   const categories = JSON.parse(bundle['references/criteria-by-category.json']);
   assert.deepEqual(Object.keys(categories), catalog.categories.map(category => category.id));
   const items = Object.values(categories).flat();
-  assert.equal(catalog.items.length, 338);
+  assert.equal(catalog.items.length, 340);
   assert.equal(items.length, catalog.items.length);
   assert.equal(new Set(items.map(item => item.id)).size, catalog.items.length);
   assert.deepEqual(items.map(item => item.id), catalog.items.map(item => item.id));
@@ -49,7 +49,7 @@ test('the new criteria use the shared identity and AI experience has both review
   assert.equal(catalog.categories.length, 17);
   assert.deepEqual(catalog.categories.at(-1), { id: 'I', name: 'AI・生成体験', count: 10 });
   const aiIds = ['I01', 'I02', 'I03', 'I04', 'I05', 'I06', 'I07', 'I08', 'I09', 'I10'];
-  const expectedIds = ['C31', 'C32', 'C33', 'C34', 'D21', 'D22', 'D23', 'E16', ...aiIds];
+  const expectedIds = ['C31', 'C32', 'C33', 'C34', 'C35', 'C36', 'D21', 'D22', 'D23', 'E16', ...aiIds];
   const categories = JSON.parse(bundle['references/criteria-by-category.json']);
   assert.deepEqual(categories.I.map(item => item.id), aiIds);
   for (const item of categories.I) assert.deepEqual(item.aspects, ['ux', 'game']);
@@ -99,4 +99,14 @@ test('skill frontmatter and instructions expose the review workflow', () => {
 
 test('a missing assessment policy section fails rather than emitting incomplete guidance', () => {
   assert.throws(() => buildPlaytestSkill(catalog, antipatterns, '# unrelated\n'), /assessment-policy\.md/);
+});
+
+test('first-use review separates evidence of noticing from unassisted action', () => {
+  const {C} = JSON.parse(bundle['references/criteria-by-category.json']);
+  const notice = C.find(item => item.id === 'C35');
+  const action = C.find(item => item.id === 'C36');
+  assert.match(bundle['SKILL.md'], /C35.*C36.*到達ログだけで気づきを合格にしない/);
+  assert.match(notice.required, /AIの画面所見のみ、到達ログのみ.*未確認/);
+  assert.match(action.required, /追加ヒントなし.*期待状態/);
+  assert.ok([notice, action].every(item => item.aspects.includes('ux')));
 });
