@@ -6,6 +6,12 @@
 
 上位設計の歪みを修正するため、メカニクス解析も扱います。ルール・報酬・資源・情報・進行がどんな行動を促すかを調べ、目指す体験とのずれを根拠付きの原因仮説、設計の修正案、副作用と再評価条件へつなげます。
 
+## ゲーム品質検証室
+
+[検証スキル](skills/elegantia-verification/SKILL.md)で体験目標、UI、手触り、テンポを試験します。[画質比較](skills/elegantia-verification/references/graphics.md)と[性的表現・地域別の審査](skills/elegantia-verification/references/ethics.md)も同じ静的な画面から参照できます。
+
+Node.js 24.17.0 で `npm ci --ignore-scripts --include=dev`、`npm run build:static` を実行し、`dist/static/index.html` を直接開くか静的ホストに配置します。[Webからの追加と再公開](docs/server.md)も参照してください。
+
 ## 3つの入口
 
 | コンテンツ | 使いどころ |
