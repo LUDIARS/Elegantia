@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elegantia | ゲーム品質検証室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#152337;font:16px/1.8 system-ui,sans-serif}header,nav{background:#102138;color:white}header>div,nav>div,main{max-width:1120px;margin:auto;padding:0 5%}header>div{display:flex;align-items:center;gap:16px;padding-block:24px}header strong{font:32px Georgia;letter-spacing:.02em}header small{margin-left:auto;color:#b8d2ea}nav>div{display:flex;overflow:auto;gap:24px}nav a{color:#d0dbe8;text-decoration:none;white-space:nowrap;padding:12px 0;border-bottom:4px solid transparent}nav a.active{border-color:#71e1c1;color:white}main{padding-block:28px 72px}section{margin-bottom:28px}h1{font-size:clamp(24px,4vw,34px);margin:0 0 18px;letter-spacing:.02em}h2{font-size:20px;margin:22px 0 4px}h3{color:#126453;font-size:15px;margin:12px 0 0}p{margin:4px 0 12px}a{color:#0c5a96}details,.panel{background:white;border:1px solid #dbe1ea;padding:16px 22px;border-radius:10px;margin:10px 0}summary{cursor:pointer;font-weight:600}summary:hover{color:#147464}b{display:inline-block;margin:0 15px 0 6px;font:600 16px monospace;color:#116653}input,select,textarea,button{font:inherit;max-width:100%;border-radius:7px;border:1px solid #b9c6d5;background:white;padding:9px 14px;color:inherit}button{cursor:pointer;color:white;background:#115d51;border-color:transparent}button:hover{background:#124438}label{display:block;margin:12px 0}label>*{display:block;width:100%}nav a{flex-shrink:0}.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.bar>*{flex:auto}.bar input{flex:3 1 260px}.guide,pre,details p{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}.guide h2:first-child{margin-top:0}.guide h2{border-top:1px solid #ddd;padding-top:14px}canvas{max-width:100%;height:auto}output{display:block;font-weight:600;margin:10px 0}small{font-size:14px}details[open] summary{border-bottom:1px solid #ddd;padding-bottom:10px}form{max-width:780px}@media(max-width:620px){header small{display:none}.panel,details{padding:14px}nav>div{gap:16px}header>div{padding-block:16px}}
+</style>
+<header><div><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path fill="#71e1c1" d="M2 4h32l-6 6H2zm0 11h25l-6 6H2zm0 11h32l-6 6H2z"/></svg><strong>Elegantia</strong>ゲーム品質検証室<small>@@version@@</small></div></header>
+<nav><div><a href="#catalog">品質基準</a><a href="#ux">体験検証</a><a href="#graphics">画質比較</a><a href="#ethics">表現・海外展開</a><a href="#library">資料・雛形</a><a href="#add">＋ 基準を追加</a></div></nav>
+<main>
+<section id="catalog"><h1>品質基準を探す</h1>
+<div class="bar"><input id="query" type="search" placeholder="ID・課題・キーワードで検索" aria-label="品質基準の検索"><select id="category" aria-label="カテゴリ"><option value="">全カテゴリ</option>@@options@@</select><span id="count" aria-live="polite">@@total@@ 件</span></div>
+@@rows@@</section>
+<section id="ux"><h1>体験を検証する</h1><article class="panel guide">@@ux@@</article></section>
+<section id="graphics"><h1>画質を比較する</h1>
+<form class="panel" id="compare"><p>同じ場面の PNG・JPEG を端末内で比較します。画像は送信されません。</p>
+<label>基準画像<input type="file" accept="image/png,image/jpeg" required></label>
+<label>候補画像<input type="file" accept="image/png,image/jpeg" required></label>
+<label>差分のしきい値（RGB 各 0〜255 の最大差）<input type="number" min="1" max="255" required value="16"></label>
+<button>差分を表示</button><output aria-live="polite"></output><canvas hidden></canvas></form>
+<article class="panel guide">@@graphics@@</article></section>
+<section id="ethics"><h1>性的表現と海外展開</h1><article class="panel guide">@@ethics@@</article></section>
+<section id="library"><h1>資料・雛形</h1>@@docs@@</section>
+<section id="add"><h1>品質基準を追加する</h1>
+<form id="proposal" class="panel">
+<p>公開可能な内容だけを入力してください。下書きを確認して GitHub にログインし、新しいブランチからプルリクエストを作成します。採用・再生成・公開後に一覧へ反映されます。</p>
+<label>カテゴリ<select>@@options@@</select></label>
+<label>ポイント（項目名）<input required maxlength="60"></label>
+<label>実装内容<textarea required></textarea></label>
+<label>達成しうるUX<textarea required></textarea></label>
+<label>品質達成要件と証拠<textarea required></textarea></label>
+<label>追加達成要件<textarea required></textarea></label>
+<button>下書きを作る</button><output aria-live="polite"></output>
+<div hidden id="draft"><label>GitHub の新規ファイルに貼り付ける内容<textarea rows="10" readonly></textarea></label><button type="button" id="copy">本文をコピー</button> <a target="_blank" rel="noreferrer">GitHub で新規ファイルを開く</a><p>同じIDが既にある場合は最新版で作り直してください。main へ直接コミットせず、PR でカテゴリ件数と生成物も更新します。</p></div>
+</form></section>
+</main><script src="./assets/review.js"></script></html>

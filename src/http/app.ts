@@ -107,6 +107,11 @@ export function createApp(deps: AppDependencies): Hono {
   });
   app.all('/api/*', c => c.json({ error: 'Not found; writes use /ws module_request' }, 404));
   app.use('/assets/*', serveStatic({ root: config.staticRoot }));
+  const publicPage = serveStatic({ path: config.staticRoot + '/public.html' });
+  app.get('/', async (c, next) => {
+    if (await levelFor(c) === 'public') return publicPage(c, next);
+    return next();
+  });
   app.get('*', serveStatic({ path: config.staticRoot + '/index.html' }));
   return app;
 }

@@ -55,3 +55,22 @@ test('public UX template links to independent first-use criteria and downloadabl
     assert.ok(overview.includes(item.requiredCriteria));
   }
 });
+
+test('public root uses the static studio while local results keep their application', async () => {
+  const root = fileURLToPath(new URL('../', import.meta.url));
+  const catalog = await loadCatalog(root + '/data/catalog.json');
+  for (const mode of ['public','local']) {
+    const config = await loadConfig(root, {ELEGANTIA_MODE:mode});
+    const app = createApp({config,catalog,repository:{},reviews:{},logger:{write(){}},ping:async()=>{}});
+    const host = 'localhost:' + config.port;
+    const response = await app.request('http://' + host + '/', {headers:{host,origin:'http://' + host}});
+    assert.equal(response.status,200);
+    const html = await response.text();
+    if(mode==='local') assert.match(html,/id="root"/);
+    else {
+      assert.match(html,/画質を比較する/);
+      assert.match(html,/初見の視線誘導/);
+      assert.match(html,/assets\/review.js/);
+    }
+  }
+});
