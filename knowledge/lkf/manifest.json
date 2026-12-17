@@ -1,0 +1,18 @@
+{
+  "archived": false,
+  "cards": 1,
+  "edges": 0,
+  "kinds": {
+    "Spec": 1
+  },
+  "lkf": "0.1",
+  "repository": "Elegantia",
+  "sha256": {
+    "cards.lkf": "e92a45c7961be01f4abb9629b3861f8b9a68c65af250dfaa3a7231e31a772700",
+    "relations.lkf": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sources.lkf": "37d9867fd929ac5912198dab5e52936ceb868f7203f4291bd5ee6eaf3acd9df2"
+  },
+  "sources": 1,
+  "visibility": "public",
+  "warnings": 0
+}
