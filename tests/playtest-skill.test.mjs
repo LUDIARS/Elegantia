@@ -26,11 +26,13 @@ test('renderer returns byte-identical output and the checked-in bundle is curren
   }
 });
 
-test('criteria contain all 380 unique items in source order with the consumer fields', () => {
+test('criteria contain every item once in source order with the consumer fields', () => {
   const categories = JSON.parse(bundle['references/criteria-by-category.json']);
   assert.deepEqual(Object.keys(categories), catalog.categories.map(category => category.id));
   const items = Object.values(categories).flat();
-  assert.equal(catalog.items.length, 380);
+  // Human shosa cards keep adding Y criteria, so only the floor is fixed here.
+  assert.ok(catalog.items.length >= 380);
+  assert.equal(catalog.items.length, catalog.categories.reduce((sum, category) => sum + category.count, 0));
   assert.equal(items.length, catalog.items.length);
   assert.equal(new Set(items.map(item => item.id)).size, catalog.items.length);
   assert.deepEqual(items.map(item => item.id), catalog.items.map(item => item.id));
@@ -71,19 +73,22 @@ test('the new criteria use the shared identity and AI experience has both review
 
 test('the tip cross-check categories keep their aspects and link to the shared policy', async () => {
   assert.equal(catalog.categories.length, 21);
-  assert.deepEqual(catalog.categories.slice(-4), [
+  const added = catalog.categories.slice(-4);
+  assert.deepEqual(added.slice(0, 3), [
     { id: 'W', name: 'サウンド', count: 10 },
     { id: 'Z', name: 'レベルデザイン', count: 10 },
     { id: 'K', name: 'AI支援制作', count: 10 },
-    { id: 'Y', name: '所作', count: 12 },
   ]);
+  assert.deepEqual([added[3].id, added[3].name], ['Y', '所作']);
+  // Human shosa cards keep adding Y criteria and may revise the tip-derived ones.
+  assert.ok(added[3].count >= 12);
   const expectedAspects = { W: ['ux'], Z: ['game', 'ux'], K: ['ux'], Y: ['ux', 'control'] };
   const categories = JSON.parse(bundle['references/criteria-by-category.json']);
   const policyUrl = new URL('quality/assessment-policy.md', root).href;
   for (const [id, aspects] of Object.entries(expectedAspects)) {
     for (const item of categories[id]) assert.deepEqual(item.aspects, aspects, item.id);
     for (const item of catalog.items.filter(candidate => candidate.categoryId === id)) {
-      assert.equal(item.revision, 1, item.id);
+      assert.ok(item.revision >= 1, item.id);
       const document = await read(item.documentPath);
       const link = document.match(/\[共通の評価条件と採用範囲\]\(([^)]+)\)/);
       assert.ok(link, item.id);
@@ -97,7 +102,7 @@ test('the tip cross-check categories keep their aspects and link to the shared p
 test('every shosa criterion names its cards and writes the assured state in order', async () => {
   assert.ok(policy.includes('## 所作の品質担保状態'));
   const shosa = catalog.items.filter(item => item.categoryId === shosaCategoryId);
-  assert.equal(shosa.length, 12);
+  assert.ok(shosa.length >= 12);
   for (const item of shosa) {
     const document = await read(item.documentPath);
     const front = parse(/^---\n([\s\S]+?)\n---\n/.exec(document.replace(/\r\n/g, '\n'))[1]);

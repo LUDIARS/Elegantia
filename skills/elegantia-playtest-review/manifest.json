@@ -1,10 +1,10 @@
 {
-  "catalogVersion": "2026-12-18.1+673909b32b3c",
+  "catalogVersion": "2026-12-18.2+38a9b835e2c0",
   "criteriaCount": 380,
   "antipatternCount": 3,
   "antipatternVersion": "antipatterns+885d6303ec1d",
   "sha256": {
-    "SKILL.md": "30d12a07eab2c61becc3e61f2da735fad0e5332fce1f6d124ed0e7244910238f",
+    "SKILL.md": "81313aad8c35ac66055a7c7021d7a4b56e2f0807d19b78aeaf213806b97f7a1b",
     "references/criteria-by-category.json": "242d55d608b7b314791c4984a237df6afe6cad9041128ded9f754965a5931f28",
     "references/antipatterns.json": "f13c3fd44d0ce0b0aa168a0b3be2ecc724d65f978d6d51fe4838335b0d48d0b0"
   }
