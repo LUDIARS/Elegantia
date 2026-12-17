@@ -28,6 +28,19 @@ tagsは `quality` とカテゴリIDを必ず含め、分野を表す語（`3dcg`
 カテゴリー定義と期待件数はconfig/catalog.jsonが所有する。
 受理するカテゴリIDと2桁の項目IDの構文はshared/criterion-identity.tsに集約する。カタログ、結果入力、申し送り、テンプレート参照、公開MD経路は同じ定義を使う。IDの構文が正しくても、結果保存時にはカタログに実在するか照合する。
 
+## 所作
+
+カテゴリ Y（所作）の項目は、小さな振る舞いを 1 件ずつ扱う。`x-elegantia.shosa` に次を持たせる。
+
+| 項目 | 値 |
+|---|---|
+| `source` | `human`（人が出した所作カード）または `volputas`（制作 Tips のカード） |
+| `cards` | もとにしたカードの配列。重複なしで 1 件以上。`human` は `quality/shosa-cards/<受け取った日>-<連番>-<名前>.md`、`volputas` は `<ソース>/<収集日>/<連番>` |
+
+品質達成要件は `- 発生：`、`- 形：`、`- 分離：`、`- 収束：`、`- 重なり：`、`- 条件差：`、`- 証拠：` の 7 行をこの順に書く。条件の意味は `quality/assessment-policy.md` の「所作の品質担保状態」が持つ。
+scripts/okf-shosa.mjs が、出所の値、カードの参照の書式、人のカードの実在、7 行の並びを検査し、外れていれば生成を失敗させる。`shosa` はカタログ版のハッシュに入らない。品質達成要件の本文はハッシュに入る。
+仕様は [所作の品質担保状態](../feature/shosa-quality-state.md)。
+
 ## アンチパターン
 
 `quality/items/AP-アンチパターン/AP01-<タイトル>.md` に同じ5見出しで置く。frontmatterはdomain: antipattern、`x-elegantia`にid（AP+2桁）、category: AP、revision、createdAtを持つ。

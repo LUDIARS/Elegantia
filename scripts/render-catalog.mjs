@@ -4,6 +4,7 @@ import { criterionIdPattern } from '../shared/criterion-identity.ts';
 import { catalogSchema } from '../shared/catalog.ts';
 import { antipatternDirectory, okfFields as fields, parseOkfDocument, safeName } from './okf-document.mjs';
 import { assertRelativeLinksResolve } from './okf-links.mjs';
+import { assertShosaDefinition, shosaCategoryId } from './okf-shosa.mjs';
 const root = new URL('../', import.meta.url);
 const metadata = JSON.parse(await readFile(new URL('config/catalog.json', root), 'utf8'));
 const source = new URL('quality/items/', root);
@@ -34,6 +35,7 @@ for (const { directory, file, category } of files) {
       file !== extension.id + '-' + safeName(front.title) + '.md' ||
       !Array.isArray(front.tags) || !front.tags.includes('quality') || !front.tags.includes(category.id) ||
       !Number.isSafeInteger(extension.revision) || extension.revision < 1) throw new Error(file + ': invalid OKF metadata');
+  if (category.id === shosaCategoryId) await assertShosaDefinition(extension.shosa, sections.requiredCriteria, root, file);
   // Section keys keep the OKF heading order so the catalog fingerprint is unchanged.
   const item = { id: extension.id, categoryId: extension.category, revision: extension.revision, ...sections };
   documentPaths.set(item.id, 'quality/items/' + directory + '/' + file);

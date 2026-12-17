@@ -1,7 +1,7 @@
 ---
 name: elegantia-playtest-review
 description: 試遊の記録から感想を作るときに使う。Ingenium などの試遊記録を、品質基準とアンチパターンに照らして UX・操作・ゲーム設計の観点でまとめる。
-version: "2026-11-22.1+b91513ce1d9d"
+version: "2026-12-18.1+673909b32b3c"
 ---
 
 # Elegantia 試遊レビュー

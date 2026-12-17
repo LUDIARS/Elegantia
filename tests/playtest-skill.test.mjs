@@ -7,6 +7,7 @@ import { catalogSchema } from '../shared/catalog.ts';
 import { criterionIdSchema } from '../shared/criterion-identity.ts';
 import { buildPlaytestSkill } from '../src/catalog/playtest-skill.ts';
 import { assertRelativeLinksResolve } from '../scripts/okf-links.mjs';
+import { assertShosaDefinition, shosaCategoryId, shosaConditionLabels } from '../scripts/okf-shosa.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = path => readFile(new URL(path, root), 'utf8');
@@ -25,11 +26,11 @@ test('renderer returns byte-identical output and the checked-in bundle is curren
   }
 });
 
-test('criteria contain all 338 unique items in source order with the consumer fields', () => {
+test('criteria contain all 380 unique items in source order with the consumer fields', () => {
   const categories = JSON.parse(bundle['references/criteria-by-category.json']);
   assert.deepEqual(Object.keys(categories), catalog.categories.map(category => category.id));
   const items = Object.values(categories).flat();
-  assert.equal(catalog.items.length, 338);
+  assert.equal(catalog.items.length, 380);
   assert.equal(items.length, catalog.items.length);
   assert.equal(new Set(items.map(item => item.id)).size, catalog.items.length);
   assert.deepEqual(items.map(item => item.id), catalog.items.map(item => item.id));
@@ -47,8 +48,7 @@ test('criteria contain all 338 unique items in source order with the consumer fi
 });
 
 test('the new criteria use the shared identity and AI experience has both review aspects', async () => {
-  assert.equal(catalog.categories.length, 17);
-  assert.deepEqual(catalog.categories.at(-1), { id: 'I', name: 'AI・生成体験', count: 10 });
+  assert.deepEqual(catalog.categories.find(category => category.id === 'I'), { id: 'I', name: 'AI・生成体験', count: 10 });
   const aiIds = ['I01', 'I02', 'I03', 'I04', 'I05', 'I06', 'I07', 'I08', 'I09', 'I10'];
   const expectedIds = ['C31', 'C32', 'C33', 'C34', 'D21', 'D22', 'D23', 'E16', ...aiIds];
   const categories = JSON.parse(bundle['references/criteria-by-category.json']);
@@ -67,6 +67,64 @@ test('the new criteria use the shared identity and AI experience has both review
     assert.equal(new URL(link[1], documentUrl).href, new URL('quality/assessment-policy.md', root).href, id);
   }
   assert.equal(criterionIdSchema.safeParse('I001').success, false);
+});
+
+test('the tip cross-check categories keep their aspects and link to the shared policy', async () => {
+  assert.equal(catalog.categories.length, 21);
+  assert.deepEqual(catalog.categories.slice(-4), [
+    { id: 'W', name: 'サウンド', count: 10 },
+    { id: 'Z', name: 'レベルデザイン', count: 10 },
+    { id: 'K', name: 'AI支援制作', count: 10 },
+    { id: 'Y', name: '所作', count: 12 },
+  ]);
+  const expectedAspects = { W: ['ux'], Z: ['game', 'ux'], K: ['ux'], Y: ['ux', 'control'] };
+  const categories = JSON.parse(bundle['references/criteria-by-category.json']);
+  const policyUrl = new URL('quality/assessment-policy.md', root).href;
+  for (const [id, aspects] of Object.entries(expectedAspects)) {
+    for (const item of categories[id]) assert.deepEqual(item.aspects, aspects, item.id);
+    for (const item of catalog.items.filter(candidate => candidate.categoryId === id)) {
+      assert.equal(item.revision, 1, item.id);
+      const document = await read(item.documentPath);
+      const link = document.match(/\[共通の評価条件と採用範囲\]\(([^)]+)\)/);
+      assert.ok(link, item.id);
+      assert.equal(new URL(link[1], new URL(item.documentPath, root)).href, policyUrl, item.id);
+    }
+  }
+  for (const id of ['W', 'Z', 'K', 'Y']) assert.equal(criterionIdSchema.safeParse(id + '01').success, true, id);
+  assert.equal(criterionIdSchema.safeParse('X01').success, false);
+});
+
+test('every shosa criterion names its cards and writes the assured state in order', async () => {
+  assert.ok(policy.includes('## 所作の品質担保状態'));
+  const shosa = catalog.items.filter(item => item.categoryId === shosaCategoryId);
+  assert.equal(shosa.length, 12);
+  for (const item of shosa) {
+    const document = await read(item.documentPath);
+    const front = parse(/^---\n([\s\S]+?)\n---\n/.exec(document.replace(/\r\n/g, '\n'))[1]);
+    await assertShosaDefinition(front['x-elegantia'].shosa, item.requiredCriteria, root, item.id);
+    assert.deepEqual(item.requiredCriteria.split('\n').map(line => line.slice(2, line.indexOf('：'))), shosaConditionLabels, item.id);
+  }
+});
+
+test('a shosa criterion without a valid source or condition order is rejected', async () => {
+  const required = shosaConditionLabels.map(label => '- ' + label + '：確かめる内容').join('\n');
+  const tip = { source: 'volputas', cards: ['x/2026-12-16/131'] };
+  await assertShosaDefinition(tip, required, root, 'ok');
+  await assert.rejects(assertShosaDefinition(undefined, required, root, 'x'), /shosa source missing/);
+  await assert.rejects(assertShosaDefinition({ ...tip, source: 'ai' }, required, root, 'x'), /human or volputas/);
+  await assert.rejects(assertShosaDefinition({ ...tip, cards: [] }, required, root, 'x'), /non-empty list/);
+  await assert.rejects(assertShosaDefinition({ ...tip, cards: ['https://example.com/post'] }, required, root, 'x'), /invalid tip card reference/);
+  await assert.rejects(
+    assertShosaDefinition({ source: 'human', cards: ['quality/shosa-cards/2026-12-18-01-無いカード.md'] }, required, root, 'x'),
+    /shosa card not found/,
+  );
+  await assert.rejects(
+    assertShosaDefinition({ source: 'human', cards: ['quality/shosa-cards/README.md'] }, required, root, 'x'),
+    /must be under quality\/shosa-cards/,
+  );
+  const swapped = required.replace('- 形：確かめる内容\n- 分離：確かめる内容', '- 分離：確かめる内容\n- 形：確かめる内容');
+  await assert.rejects(assertShosaDefinition(tip, swapped, root, 'x'), /in this order/);
+  await assert.rejects(assertShosaDefinition(tip, required.split('\n').slice(0, -1).join('\n'), root, 'x'), /in this order/);
 });
 
 test('manifest verifies every payload and the antipattern excerpt matches the catalog', () => {

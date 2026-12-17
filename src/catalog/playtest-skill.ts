@@ -25,6 +25,10 @@ const aspectsByCategory: Record<Criterion['categoryId'], readonly Aspect[]> = {
   T: ['control', 'game'],
   M: ['game'],
   I: ['ux', 'game'],
+  W: ['ux'],
+  Z: ['game', 'ux'],
+  K: ['ux'],
+  Y: ['ux', 'control'],
 };
 
 const json = (value: unknown): string => JSON.stringify(value, null, 2) + '\n';

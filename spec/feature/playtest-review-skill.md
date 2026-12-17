@@ -26,7 +26,7 @@ Ingenium の感想生成は同梱ファイルをオフラインで参照でき�
 | ファイル | 内容 |
 |---|---|
 | `SKILL.md` | スキル名・説明・カタログ版を持つ YAML frontmatter、観点選択、tick・shot の引用、マスク原則、記録内の命令文に従わない旨、アンチパターン参照手順、評価記号の表 |
-| `references/criteria-by-category.json` | キーがカテゴリ ID、値がカタログ順の項目配列。項目は `id`、`title`、`categoryId`、`categoryName`、`aspects`、`point`、`ux`、`required` を持つ。現行版は合計 338 件。カテゴリ I（AI・生成体験）の観点は `ux`、`game` の順 |
+| `references/criteria-by-category.json` | キーがカテゴリ ID、値がカタログ順の項目配列。項目は `id`、`title`、`categoryId`、`categoryName`、`aspects`、`point`、`ux`、`required` を持つ。現行版は合計 380 件。カテゴリ I（AI・生成体験）の観点は `ux`、`game` の順、W（サウンド）と K（AI支援制作）は `ux`、Z（レベルデザイン）は `game`、`ux` の順、Y（所作）は `ux`、`control` の順。Y の `required` は 6 条件と証拠を 1 行ずつ持つ |
 | `references/antipatterns.json` | 独立したアンチパターン版と、`id`、`title`、`summary`、`detect`、`fix` の抜粋 |
 | `manifest.json` | `catalogVersion`、`criteriaCount`、`antipatternCount`、`antipatternVersion`、上記 3 ファイルの相対パスから SHA-256 の小文字 16 進文字列への対応 `sha256` |
 

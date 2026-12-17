@@ -17,7 +17,7 @@
       "pathPattern": "(^|/)scripts/render-catalog\\.mjs$"
     },
     {
-      "pathPattern": "(^|/)(shared/antipattern\\.ts|scripts/(render-antipatterns|okf-document|okf-links)\\.mjs|src/http/antipatterns\\.ts|src/db/antipatterns\\.ts|src/runtime/loopback-request\\.ts|web/src/Antipatterns\\.tsx)$"
+      "pathPattern": "(^|/)(shared/antipattern\\.ts|scripts/(render-antipatterns|okf-document|okf-links|okf-shosa)\\.mjs|src/http/antipatterns\\.ts|src/db/antipatterns\\.ts|src/runtime/loopback-request\\.ts|web/src/Antipatterns\\.tsx)$"
     },
     {
       "pathPattern": "(^|/)(scripts/render-playtest-skill\\.mjs|src/contracts/playtest-skill-(criteria|bundle)\\.contract\\.ts|tests/playtest-skill\\.test\\.mjs|skills/elegantia-playtest-review/)"
@@ -29,6 +29,7 @@
     "spec/ux/product.md",
     "spec/feature/result-tracking.md",
     "spec/feature/antipatterns.md",
-    "spec/feature/playtest-review-skill.md"
+    "spec/feature/playtest-review-skill.md",
+    "spec/feature/shosa-quality-state.md"
   ]
 }
