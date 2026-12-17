@@ -13,6 +13,8 @@ x-elegantia:
 
 # G09 LODの形状連続性
 
+共通の記号・数値案・比較審査は[評価条件](../../assessment-policy.md)を適用する。
+
 ## ポイント
 
 LODの形状連続性

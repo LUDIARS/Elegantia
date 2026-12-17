@@ -33,7 +33,7 @@
       "kind": "ux",
       "title": "目指す体験から逆引きするUXテンプレート",
       "path": "ux/templates/目指す体験から逆引きする.md",
-      "summary": "体験ID：",
+      "summary": "目指す体験から、必要な機能・品質項目・検証計画へ逆引きして記入する空のテンプレートです。",
       "qualityIds": [],
       "ludusReferences": []
     },

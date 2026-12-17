@@ -6,6 +6,7 @@ import { parse } from 'yaml';
 import { catalogSchema } from '../shared/catalog.ts';
 import { criterionIdSchema } from '../shared/criterion-identity.ts';
 import { buildPlaytestSkill } from '../src/catalog/playtest-skill.ts';
+import { assertRelativeLinksResolve } from '../scripts/okf-links.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = path => readFile(new URL(path, root), 'utf8');
@@ -75,6 +76,7 @@ test('manifest verifies every payload and the antipattern excerpt matches the ca
   const excerpt = JSON.parse(bundle['references/antipatterns.json']);
   assert.equal(excerpt.version, antipatterns.version);
   assert.equal(manifest.antipatternCount, excerpt.items.length);
+  assert.equal(manifest.antipatternVersion, antipatterns.version);
   assert.deepEqual(excerpt.items, antipatterns.entries.map(({ item: { id, title, summary, detect, fix } }) =>
     ({ id, title, summary, detect, fix })));
   const files = ['SKILL.md', 'references/criteria-by-category.json', 'references/antipatterns.json'];
@@ -95,6 +97,25 @@ test('skill frontmatter and instructions expose the review workflow', () => {
     'references/criteria-by-category.json', 'references/antipatterns.json']) {
     assert.ok(bundle['SKILL.md'].includes(term), term);
   }
+});
+
+test('the skill defines every evaluation symbol and leaves out criterion range rows', () => {
+  for (const symbol of ['T', 'P', 'F', 'I', 'U', 'L', 'O', 'AV', 'R', 'N', 'V', 'H', 'S', 'E']) {
+    assert.ok(bundle['SKILL.md'].includes('\n| ' + symbol + ' | '), symbol);
+  }
+  assert.equal(bundle['SKILL.md'].includes('| C31'), false);
+  assert.ok(bundle['SKILL.md'].includes('命令文'));
+});
+
+test('criterion documents link only to files that exist', async () => {
+  for (const item of catalog.items) {
+    const documentUrl = new URL(item.documentPath, root);
+    await assertRelativeLinksResolve(await readFile(documentUrl, 'utf8'), documentUrl, item.id);
+  }
+  await assert.rejects(
+    assertRelativeLinksResolve('[評価条件](../missing.md)', new URL('quality/items/x.md', root), 'x'),
+    /broken relative link/,
+  );
 });
 
 test('a missing assessment policy section fails rather than emitting incomplete guidance', () => {

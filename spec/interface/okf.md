@@ -22,6 +22,8 @@ AIFormatのOKFに合わせてYAML frontmatterにtitle、type: feature、service:
 5. 追加達成要件
 
 全見出しを空にしない。YAML titleとポイント本文を一致させる。
+H1と最初のH2の間には、共通の評価条件 `quality/assessment-policy.md` へのリンクを含む1文を置く。この導入文とfrontmatterのtagsは5見出しの外にあり、変更してもカタログ版とrevisionは変わらない。
+tagsは `quality` とカテゴリIDを必ず含め、分野を表す語（`3dcg`、`mechanics` など）を足してよい。
 内容変更時はrevisionを増やす。IDの再利用は禁止する。
 カテゴリー定義と期待件数はconfig/catalog.jsonが所有する。
 受理するカテゴリIDと2桁の項目IDの構文はshared/criterion-identity.tsに集約する。カタログ、結果入力、申し送り、テンプレート参照、公開MD経路は同じ定義を使う。IDの構文が正しくても、結果保存時にはカタログに実在するか照合する。
@@ -36,6 +38,7 @@ AIFormatのOKFに合わせてYAML frontmatterにtitle、type: feature、service:
 ## 集約
 
 scripts/render-catalog.mjsが全個別MDを読み、書式・ID・見出し順・件数を確認して生成する。
+個別MDの相対リンクは scripts/okf-links.mjs で検査し、指す先のファイルが無ければ生成を失敗させる。外部URLとページ内アンカーは検査しない。
 生成時にも実行時と同じカタログスキーマを適用し、未対応カテゴリや文書パスを配信用JSONへ出力しない。生成スクリプトが直接読むTypeScriptの相対importは、サーバビルド時にrewriteRelativeImportExtensionsでJavaScriptへ書き換える。
 data/catalog.jsonはWeb配信のための派生データで、別の編集正本にしない。
 quality/index.mdは分野別リンク一覧、catalog.mdは全項目を5見出しで並べた総覧。

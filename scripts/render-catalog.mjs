@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { criterionIdPattern } from '../shared/criterion-identity.ts';
 import { catalogSchema } from '../shared/catalog.ts';
 import { antipatternDirectory, okfFields as fields, parseOkfDocument, safeName } from './okf-document.mjs';
+import { assertRelativeLinksResolve } from './okf-links.mjs';
 const root = new URL('../', import.meta.url);
 const metadata = JSON.parse(await readFile(new URL('config/catalog.json', root), 'utf8'));
 const source = new URL('quality/items/', root);
@@ -23,12 +24,15 @@ const items = [];
 const documentPaths = new Map();
 const policy = await readFile(new URL('quality/assessment-policy.md', root), 'utf8');
 for (const { directory, file, category } of files) {
-  const raw = await readFile(new URL(encodeURIComponent(directory) + '/' + encodeURIComponent(file), source), 'utf8');
+  const documentUrl = new URL(encodeURIComponent(directory) + '/' + encodeURIComponent(file), source);
+  const raw = await readFile(documentUrl, 'utf8');
+  await assertRelativeLinksResolve(raw, documentUrl, file);
   const { front, sections } = parseOkfDocument(raw, file); const extension = front['x-elegantia'];
   if (front.type !== 'feature' || front.service !== 'elegantia' || !extension ||
       !criterionIdPattern.test(extension.id) || typeof front.title !== 'string' ||
       extension.category !== category.id || extension.id[0] !== category.id ||
       file !== extension.id + '-' + safeName(front.title) + '.md' ||
+      !Array.isArray(front.tags) || !front.tags.includes('quality') || !front.tags.includes(category.id) ||
       !Number.isSafeInteger(extension.revision) || extension.revision < 1) throw new Error(file + ': invalid OKF metadata');
   // Section keys keep the OKF heading order so the catalog fingerprint is unchanged.
   const item = { id: extension.id, categoryId: extension.category, revision: extension.revision, ...sections };

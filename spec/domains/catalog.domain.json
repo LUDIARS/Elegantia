@@ -17,7 +17,7 @@
       "pathPattern": "(^|/)scripts/render-catalog\\.mjs$"
     },
     {
-      "pathPattern": "(^|/)(shared/antipattern\\.ts|scripts/(render-antipatterns|okf-document)\\.mjs|src/http/antipatterns\\.ts|src/db/antipatterns\\.ts|src/runtime/loopback-request\\.ts|web/src/Antipatterns\\.tsx)$"
+      "pathPattern": "(^|/)(shared/antipattern\\.ts|scripts/(render-antipatterns|okf-document|okf-links)\\.mjs|src/http/antipatterns\\.ts|src/db/antipatterns\\.ts|src/runtime/loopback-request\\.ts|web/src/Antipatterns\\.tsx)$"
     },
     {
       "pathPattern": "(^|/)(scripts/render-playtest-skill\\.mjs|src/contracts/playtest-skill-(criteria|bundle)\\.contract\\.ts|tests/playtest-skill\\.test\\.mjs|skills/elegantia-playtest-review/)"

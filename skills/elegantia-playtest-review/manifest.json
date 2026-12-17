@@ -2,8 +2,9 @@
   "catalogVersion": "2026-11-22.1+b91513ce1d9d",
   "criteriaCount": 338,
   "antipatternCount": 3,
+  "antipatternVersion": "antipatterns+885d6303ec1d",
   "sha256": {
-    "SKILL.md": "8529d2ca9556f92bd853ffa40aff3c4458c7ad0e14cbe8e8dbcbb497afdf9f12",
+    "SKILL.md": "f04f2cb205dc3f17c1a67d320934145c25fe4d9b7d210a6cf38b4c3360229f75",
     "references/criteria-by-category.json": "d739d1544a44dfadcb3da059c66ddd57ba65f8dc3091d15797e6b4a40150c452",
     "references/antipatterns.json": "f13c3fd44d0ce0b0aa168a0b3be2ecc724d65f978d6d51fe4838335b0d48d0b0"
   }
