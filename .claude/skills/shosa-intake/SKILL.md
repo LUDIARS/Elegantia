@@ -9,6 +9,37 @@ description: 人が Artifact から投稿した所作カードを、Elegantia �
 チャットで聞いた内容をそのまま main へ入れない。定義した品質担保状態は、人が PR で確かめてからマージする。
 書式の正本は [所作カードと品質担保状態](../../../quality/templates/所作カードと品質担保状態.md)、条件の意味は [共通評価条件](../../../quality/assessment-policy.md) の「所作の品質担保状態」。
 
+## ページ
+
+- 元のファイル: `page/index.html`（このスキルのフォルダ）。claude.ai の Artifact として公開して使う。
+- 公開先: まだ公開していない。公開したら、URL と slug をここに書く。直したら同じ slug へ出し直す。
+- 公開と、投稿の読み書き（`publish_files`・`db_query`・`db_write`）は、Artifact のツールを持つセッションで行う。
+- ページは保存先（db）だけを使う。画像と読み取り（assets・sample）は使わない。
+- 投稿は db の `shosa/<id>` に 1 件 1 行で入る。
+
+| 欄 | 書く側 | 内容 |
+|---|---|---|
+| `version` `kind` `id` | ページ | `1`、`"shosa"`、行の id |
+| `status` | ページ → AI | 下の表 |
+| `received` | ページ | 投稿した日（日本時間、`YYYY-MM-DD`） |
+| `values` | ページ | `name`・`shosa`・`good`・`concern`・`reference`。空の `concern`・`reference` は空文字で入る |
+| `replaces` | ページ | 出し直しのとき、もとの行の id。そうでなければ `null` |
+| `created_at` | ページ | 投稿した時刻 |
+| `pr_url` `item_id` `card_path` | AI | PR の URL、起こした項目の ID、カードのパス |
+| `reason` | AI | `returned` にした理由。本人に読める言葉で書く |
+| `updated_at` | AI | 状態を変えた時刻 |
+
+| `status` | 意味 |
+|---|---|
+| `pending` | 取り込み待ち |
+| `pr_open` | PR を出した。人の確認待ち |
+| `merged` | PR がマージされ、項目になった |
+| `returned` | 項目にできなかった。`reason` に確かめたいことを書く |
+| `replaced` | 出し直しの投稿で差し替えた |
+| `withdrawn` | 取り下げた |
+
+ページは、`pr_url` が `https://github.com/LUDIARS/Elegantia/pull/<番号>`、`item_id` が `Y` と数字のときだけ表示する。ほかの形で書くと出ない。
+
 ## 投稿の中身
 
 1 件の投稿は 1 つの所作で、次の欄を持つ。
@@ -27,9 +58,11 @@ description: 人が Artifact から投稿した所作カードを、Elegantia �
 
 ## 手順
 
-1. 取り込む投稿を決める。Artifact に取り込み待ちの印があればその投稿だけを対象にする。
+1. 取り込む投稿を決める。`db_query`（collection `shosa`、`status == pending`）で待っている行を読む。無ければそう伝えて終わる。
+   - 欄の空・字数・秘密らしき文字はページでも止めているが、ページを通らない書き込みもありうるので、ここでも確かめる。
+   - `replaces` がある行は、もとの行のカードと項目を新しい文章で差し替える（下の「PR に指摘が付いたとき」）。もとの行は `replaced` にする。
 2. `main` の最新から作業する。所作の PR が open のまま残っていれば、新しい PR を作らず、その PR のブランチへ足す（生成物が衝突するため、所作の PR は同時に 1 本にする）。無ければ `shosa/<受け取った日>-<連番>` を `main` から切る。
-3. 投稿ごとに、カードを `quality/shosa-cards/<受け取った日>-<連番>-<所作の名前>.md` に置く。受け取った日は投稿の日（日本時間）、連番はその日の 01 から。欄の文章は一字も変えない。frontmatter はテンプレートのとおり（`card: shosa`、`author: human`、`status: draft`）。
+3. 投稿ごとに、カードを `quality/shosa-cards/<受け取った日>-<連番>-<所作の名前>.md` に置く。受け取った日は行の `received`、連番はその日の 01 から。欄の文章は一字も変えない。空の「気になる状態」「参考」は「なし」と書く。frontmatter はテンプレートのとおり（`card: shosa`、`author: human`、`status: draft`）。
 4. 同じ所作を扱う既存の項目を探す（Y、A46〜A53、L04、L12 など）。
    - 制作 Tips のカードから起こした Y の項目と重なる: その項目を人のカードに合わせて改め、`revision` を 1 上げ、`x-elegantia.shosa` の `source` を `human`、`cards` を人のカードにする。
    - 重ならない: Y の次の番号で項目を作る。ID は再利用しない。
@@ -45,7 +78,8 @@ description: 人が Artifact から投稿した所作カードを、Elegantia �
    - 起こした項目の ID と、6 条件それぞれの要点
    - 既存の項目を改めた場合は、その ID と変えた点
    - 実行した確認と、していない確認
-10. Artifact の投稿に、PR の URL と状態（PR 作成済み）を返す。マージは人が行う。AI はマージしない。
+10. 行を `db_write` で更新する: `{status:"pr_open", pr_url, item_id, card_path, updated_at}`。断られたら読み直してから出し直す。項目にできなかった行は `{status:"returned", reason}` にする。
+11. マージは人が行う。AI はマージしない。次に呼ばれたとき、`pr_open` の行の PR がマージ済みなら `merged` にする。
 
 ## PR に指摘が付いたとき
 

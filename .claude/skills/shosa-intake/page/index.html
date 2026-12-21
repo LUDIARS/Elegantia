@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>所作カードの投稿</title>
+<meta name="claude:search" content="ゲームやキャラクターの小さな所作（着地のつぶし、振り向きの視線、揺れものの遅れなど）を、短い言葉のカードで投稿するページ。投稿は Elegantia の品質項目（所作）になり、GitHub の PR で確かめてから入る。所作カード、品質担保状態、Elegantia の投稿口として使う。">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf8f4,#15171a);--pan:light-dark(#fff,#1d2025);--ink:light-dark(#1b1c1e,#eceae4);--mut:light-dark(#5b5f66,#a4a8b0);--acc:light-dark(#8a3b12,#e8a36f);--acc-ink:light-dark(#fff,#15171a);--line:light-dark(#d9d4c8,#33373e);--warn:light-dark(#a11a1a,#ff9c94);--ok:light-dark(#1f6b45,#84d3a6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Hiragino Sans","Yu Gothic UI","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+header,main{max-width:1120px;margin:0 auto;padding:0 16px}
+header{padding-top:28px}
+.kicker{font-size:13px;letter-spacing:.12em;color:var(--acc);font-weight:700}
+h1{font:700 clamp(26px,5vw,38px)/1.25 "Hiragino Mincho ProN","Yu Mincho",serif;margin:6px 0 10px}
+header p{color:var(--mut);margin:0 0 8px;max-width:64ch}
+.flow{display:flex;flex-wrap:wrap;gap:6px 10px;list-style:none;padding:0;margin:14px 0 0;font-size:14px}
+.flow li{padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--pan)}
+.flow li b{color:var(--acc)}
+.public{margin:16px 0 0;padding:10px 14px;border-inline-start:4px solid var(--warn);background:var(--pan);font-size:14px}
+main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px;padding-block:24px 48px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+section{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:18px}
+h2{font:700 19px/1.3 "Hiragino Mincho ProN","Yu Mincho",serif;margin:0 0 4px}
+.lead{color:var(--mut);font-size:14px;margin:0 0 6px}
+label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:700;font-size:15px;margin-top:16px}
+label .opt{font-weight:400;color:var(--mut);font-size:13px}
+.hint{color:var(--mut);font-size:13px;margin:2px 0 6px}
+input,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+input{min-height:44px}
+textarea{min-height:92px;resize:vertical;line-height:1.6}
+.count{font-size:12px;color:var(--mut);text-align:end;margin-top:2px}
+.count.over{color:var(--warn);font-weight:700}
+button{font:700 16px/1 inherit;font-family:inherit;min-height:44px;padding:0 20px;border-radius:6px;border:1px solid var(--acc);background:var(--acc);color:var(--acc-ink);cursor:pointer}
+button.ghost{background:transparent;color:var(--acc)}
+button.small{min-height:36px;padding:0 12px;font-size:14px}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.msg{min-height:1.7em;font-size:14px;margin-top:10px;color:var(--ok)}
+.msg.err{color:var(--warn)}
+.redo{margin-top:12px;padding:8px 12px;border:1px dashed var(--acc);border-radius:6px;font-size:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+pre{margin:10px 0 0;padding:14px;background:var(--bg);border:1px solid var(--line);border-radius:6px;font:13px/1.65 ui-monospace,"SFMono-Regular",Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.list{grid-column:1/-1}
+.item{padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:start}
+.item:last-child{border-bottom:0}
+.item h3{font-size:16px;margin:0}
+.item p{margin:2px 0 0;font-size:14px;color:var(--mut);overflow-wrap:anywhere}
+.item .meta{font-size:13px}
+.item a{color:var(--acc)}
+.st{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.st.pending{color:var(--acc);border-color:var(--acc)}
+.st.merged{color:var(--ok);border-color:var(--ok)}
+.st.returned{color:var(--warn);border-color:var(--warn)}
+.side{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.hide{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <span class="kicker">ELEGANTIA ／ 所作カード</span>
+  <h1>小さな所作を、1つずつ出す</h1>
+  <p>着地のつぶし、振り向きの視線、揺れものの遅れのような、一瞬で終わる振る舞いを 1 件ずつ書いてください。感覚の言葉のままで構いません。数値や実装の方法は要りません。</p>
+  <ol class="flow" aria-label="投稿のあとの流れ">
+    <li><b>1</b> ここで投稿する</li>
+    <li><b>2</b> AI がカードと品質項目にして PR を出す</li>
+    <li><b>3</b> 人が PR で確かめてマージする</li>
+  </ol>
+  <p class="public">投稿した文章は、言葉を変えずに<strong>公開リポジトリ</strong>へ入ります。未発表の作品名、個人の名前、メールアドレス、パスワードやトークンは書かないでください。</p>
+</header>
+<main>
+  <section>
+    <h2>所作を書く</h2>
+    <p class="lead">1 回の投稿で 1 つの所作です。</p>
+    <form id="form" novalidate>
+      <div id="redo" class="redo hide"><span id="redoText"></span><button type="button" id="redoCancel" class="ghost small">やめる</button></div>
+
+      <label for="name">所作の名前</label>
+      <p class="hint" id="nameHint">短い名前。項目名とファイル名のもとになります。</p>
+      <input id="name" autocomplete="off" maxlength="60" aria-describedby="nameHint" placeholder="例: 振り向きの視線先行">
+      <div class="count" id="nameCount"></div>
+
+      <label for="shosa">所作</label>
+      <p class="hint" id="shosaHint">何が、いつ、どう動くか。一文でも構いません。</p>
+      <textarea id="shosa" aria-describedby="shosaHint" placeholder="例: キャラクターが振り向くとき、体より先に目と頭が向く。"></textarea>
+      <div class="count" id="shosaCount"></div>
+
+      <label for="good">良い状態</label>
+      <p class="hint" id="goodHint">こうなっていてほしい、という見え方・感じ方。</p>
+      <textarea id="good" aria-describedby="goodHint" placeholder="例: 次にどこを見るのかが体の向きより先に分かり、自分で見ているように感じる。"></textarea>
+      <div class="count" id="goodCount"></div>
+
+      <label for="concern">気になる状態 <span class="opt">無ければ空のまま</span></label>
+      <p class="hint" id="concernHint">こうなると違和感がある、という見え方・感じ方。</p>
+      <textarea id="concern" aria-describedby="concernHint" placeholder="例: 全身が一枚の板のように同時に回る。目だけが先に動きすぎて不気味に見える。"></textarea>
+      <div class="count" id="concernCount"></div>
+
+      <label for="reference">参考 <span class="opt">無ければ空のまま</span></label>
+      <p class="hint" id="referenceHint">公開されている作品名、場面、関連する品質項目など。</p>
+      <textarea id="reference" aria-describedby="referenceHint" placeholder="例: 関連する項目 A46"></textarea>
+      <div class="count" id="referenceCount"></div>
+
+      <div class="row">
+        <button id="send" type="submit" disabled>投稿する</button>
+        <button id="clear" type="button" class="ghost">消してやり直す</button>
+      </div>
+      <div id="msg" class="msg" role="status"></div>
+    </form>
+  </section>
+
+  <section>
+    <h2>カードはこの形で入ります</h2>
+    <p class="lead">書いた文章は一字も変えずに、このカードになります。品質の条件（発生・形・分離・収束・重なり・条件差と証拠）は、AI がカードをもとに別の項目として起こし、PR で確かめてもらいます。</p>
+    <pre id="preview" aria-label="カードの見え方"></pre>
+  </section>
+
+  <section class="list">
+    <h2>出した所作</h2>
+    <p class="lead">取り込まれると PR へのリンクが出ます。言い方を直したいときは「直して出し直す」から、もう一度投稿してください。</p>
+    <div id="list"><p class="lead" id="listEmpty">読み込み中…</p></div>
+  </section>
+</main>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const FIELDS = [
+  { id: "name", max: 40, required: true, label: "所作の名前" },
+  { id: "shosa", max: 400, required: true, label: "所作" },
+  { id: "good", max: 600, required: true, label: "良い状態" },
+  { id: "concern", max: 600, required: false, label: "気になる状態" },
+  { id: "reference", max: 400, required: false, label: "参考" },
+];
+const NAME_BAD = /[\\/:*?"<>|\r\n]/;
+const SECRET = [
+  { re: /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/, what: "メールアドレス" },
+  { re: /\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9_-]{20,}|xox[abprs]-[A-Za-z0-9-]{10,}|AKIA[0-9A-Z]{16})\b/, what: "トークン" },
+  { re: /\b[A-Za-z0-9_-]{40,}\b/, what: "鍵やトークンのような長い文字列" },
+];
+const PR_URL = /^https:\/\/github\.com\/LUDIARS\/Elegantia\/pull\/\d+$/;
+const ITEM_ID = /^Y\d{2,3}$/;
+const LABEL = { pending: "取り込み待ち", pr_open: "PR で確認中", merged: "項目になった", returned: "確かめたいことがある", replaced: "出し直し済み", withdrawn: "取り下げ" };
+const REDO_OK = new Set(["pending", "pr_open", "returned"]);
+
+let db = null, replaces = null, rows = [];
+
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const text = (id) => $(id).value.replace(/\r\n/g, "\n").trim();
+const orNone = (s) => (s === "" ? "なし" : s);
+/** 受け取った日は日本時間の日付にする。 */
+const jstDate = () => new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+const say = (message, err) => { $("msg").textContent = message; $("msg").classList.toggle("err", !!err); };
+
+function values() {
+  return { name: text("name"), shosa: text("shosa"), good: text("good"), concern: text("concern"), reference: text("reference") };
+}
+
+/** 投稿できない理由を返す。無ければ null。 */
+function problem(v) {
+  for (const f of FIELDS) {
+    if (f.required && v[f.id] === "") return `「${f.label}」を書いてください`;
+    if ([...v[f.id]].length > f.max) return `「${f.label}」は ${f.max} 字までです`;
+  }
+  if (NAME_BAD.test(v.name) || v.name.startsWith(".")) return "所作の名前に \\ / : * ? \" < > | と改行は使えません";
+  for (const f of FIELDS) {
+    for (const s of SECRET) if (s.re.test(v[f.id])) return `「${f.label}」に${s.what}らしき文字があります。公開されるので消してください`;
+  }
+  return null;
+}
+
+function card(v) {
+  const name = v.name || "所作の名前";
+  return [
+    "---", `title: "${name.replace(/"/g, '\\"')}"`, "type: data", "card: shosa", "service: elegantia", "domain: quality-catalog",
+    "status: draft", "author: human", `received: ${jstDate()}`, "---", `# ${name}`, "",
+    "## 所作", v.shosa || "（まだ書かれていません）", "",
+    "## 良い状態", v.good || "（まだ書かれていません）", "",
+    "## 気になる状態", orNone(v.concern), "",
+    "## 参考", orNone(v.reference), "",
+  ].join("\n");
+}
+
+function refresh() {
+  const v = values();
+  for (const f of FIELDS) {
+    const n = [...v[f.id]].length, el = $(f.id + "Count");
+    el.textContent = `${n} / ${f.max}`;
+    el.classList.toggle("over", n > f.max);
+  }
+  $("preview").textContent = card(v);
+  $("send").disabled = !db || problem(v) !== null;
+}
+
+function setRedo(row) {
+  replaces = row ? row.id : null;
+  $("redo").classList.toggle("hide", !row);
+  $("redoText").textContent = row ? `「${row.values.name}」の出し直しとして投稿します` : "";
+}
+
+function resetForm() {
+  $("form").reset(); setRedo(null); refresh();
+}
+
+$("form").addEventListener("input", () => { say(""); refresh(); });
+$("clear").addEventListener("click", () => { resetForm(); say(""); });
+$("redoCancel").addEventListener("click", () => setRedo(null));
+
+$("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const v = values(), why = problem(v);
+  if (why) { say(why, true); return; }
+  if (!db) { say("保存先が使えません。claude.ai にサインインして開いてください", true); return; }
+  $("send").disabled = true; say("投稿中…");
+  const id = crypto.randomUUID();
+  try {
+    await db.doc("shosa/" + id).set({
+      version: 1, kind: "shosa", id, status: "pending", received: jstDate(),
+      values: v, replaces, created_at: new Date().toISOString(),
+    });
+    resetForm(); say("投稿しました。取り込まれると、下の一覧に PR が出ます");
+  } catch (err) {
+    say("投稿できませんでした: " + (err && err.message ? err.message : "不明なエラー"), true);
+    refresh();
+  }
+});
+
+function drawList() {
+  if (!rows.length) { $("list").innerHTML = `<p class="lead">まだありません</p>`; return; }
+  $("list").innerHTML = rows.map((d, i) => {
+    const v = d.values || {};
+    const st = LABEL[d.status] ? d.status : "pending";
+    const pr = typeof d.pr_url === "string" && PR_URL.test(d.pr_url) ? d.pr_url : null;
+    const item = typeof d.item_id === "string" && ITEM_ID.test(d.item_id) ? d.item_id : null;
+    const meta = [esc(d.received || ""), item ? `項目 ${esc(item)}` : "", pr ? `<a href="${esc(pr)}" target="_blank" rel="noopener noreferrer">PR を見る</a>` : ""].filter(Boolean).join(" · ");
+    return `<div class="item"><div><h3>${esc(v.name || "名前なし")}</h3><p>${esc(v.shosa || "")}</p>` +
+      `<p class="meta">${meta}</p>${d.reason ? `<p class="meta">${esc(d.reason)}</p>` : ""}</div>` +
+      `<div class="side"><span class="st ${esc(st)}">${esc(LABEL[st])}</span>` +
+      (REDO_OK.has(st) && typeof d.id === "string" ? `<button type="button" class="ghost small" data-redo="${i}">直して出し直す</button>` : "") + `</div></div>`;
+  }).join("");
+}
+
+$("list").addEventListener("click", (e) => {
+  const i = e.target.dataset.redo;
+  if (i === undefined) return;
+  const row = rows[+i];
+  if (!row || !row.values) return;
+  for (const f of FIELDS) $(f.id).value = typeof row.values[f.id] === "string" ? row.values[f.id] : "";
+  setRedo(row); refresh(); say("");
+  $("name").focus(); $("form").scrollIntoView({ block: "start" });
+});
+
+refresh();
+(async () => {
+  const timer = setTimeout(() => { if ($("listEmpty")) $("listEmpty").textContent = "一覧を読み込めませんでした"; }, 10000);
+  try { db = await claude.use("db"); } catch { db = null; }
+  if (!db) { clearTimeout(timer); $("list").innerHTML = `<p class="lead">保存先が使えません。claude.ai にサインインして開いてください。</p>`; say("このページからは投稿できません。claude.ai にサインインして開いてください", true); return; }
+  refresh();
+  db.collection("shosa").orderBy("created_at", "desc").limit(50).onSnapshot(
+    (snap) => { clearTimeout(timer); rows = snap.docs.map((s) => s.data()); drawList(); },
+    () => { clearTimeout(timer); $("list").innerHTML = `<p class="lead">一覧を読み込めませんでした</p>`; });
+})();
+}
+</script>
+</body>
+</html>
